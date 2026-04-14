@@ -1,0 +1,204 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-2xl;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: $spacing-xl;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-2xl;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+}
+
+.error {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-error;
+}
+
+/* Сводка */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-2xl;
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-xl;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+}
+
+.summaryValue {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.summaryLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: center;
+}
+
+/* График */
+.chartSection {
+  margin-bottom: $spacing-2xl;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  padding: $spacing-xl;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.chartTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.daysSelector {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.daysBtn {
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-bg-tertiary;
+  color: $color-text-secondary;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-highlight;
+    color: $color-text-primary;
+  }
+}
+
+.daysBtnActive {
+  background-color: $color-primary;
+  color: $color-bg-primary;
+
+  &:hover {
+    background-color: $color-primary-light;
+  }
+}
+
+.chart {
+  width: 100%;
+  height: 300px;
+}
+
+.chartEmpty {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+}
+
+/* Топ треков */
+.topTracks {
+  background-color: $color-bg-secondary;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  padding: $spacing-xl;
+}
+
+.topTracksTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-xl;
+}
+
+.topTracksList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.topTrackRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $radius-sm;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-tertiary;
+  }
+}
+
+.topTrackRank {
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+  font-weight: $font-weight-bold;
+  color: $color-text-subdued;
+}
+
+.topTrackInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.topTrackTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.topTrackDuration {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.topTrackPlays {
+  flex-shrink: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: right;
+}
+
+.empty {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+}

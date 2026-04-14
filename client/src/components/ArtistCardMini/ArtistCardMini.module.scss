@@ -1,0 +1,63 @@
+@use '../../styles/variables' as *;
+
+.card {
+    flex-shrink: 0;
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform $transition-fast;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: $radius-full;
+    background-color: $color-bg-tertiary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $spacing-sm;
+    color: $color-text-secondary;
+    font-size: $font-size-xl;
+    overflow: hidden;
+
+    &:hover {
+        background-color: $color-bg-highlight;
+    }
+}
+
+.avatarImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatarPlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-bg-tertiary;
+}
+
+.name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+
+    &:hover {
+        color: $color-text-secondary;
+    }
+}

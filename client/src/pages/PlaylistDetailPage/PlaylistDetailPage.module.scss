@@ -1,0 +1,239 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-2xl;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: $spacing-xl;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.header {
+  display: flex;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-2xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 192px;
+  height: 192px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  background: linear-gradient(135deg, $color-bg-tertiary, $color-bg-highlight);
+  border-radius: $radius-md;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.type {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.favBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  color: $color-text-secondary;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $color-bg-tertiary;
+    color: $color-error;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.favBtnActive {
+  color: $color-error;
+
+  &:hover {
+    background-color: rgba($color-error, 0.1);
+    color: $color-error;
+  }
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  transition: background-color $transition-fast;
+  border-radius: $radius-md;
+
+  &:hover {
+    background-color: $color-bg-tertiary;
+  }
+
+  &:hover .removeButton {
+    opacity: 1;
+  }
+}
+
+.trackNumber {
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+  font-size: $font-size-base;
+  color: $color-text-subdued;
+}
+
+.trackCardWrapper {
+  flex: 1;
+}
+
+.trackActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.removeButton {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: $color-text-secondary;
+  border-radius: $radius-full;
+  opacity: 0;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-highlight;
+    color: $color-text-primary;
+  }
+}
+
+.headerSkeleton {
+  display: flex;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-2xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border;
+}
+
+.iconSkeleton {
+  flex-shrink: 0;
+  width: 192px;
+  height: 192px;
+  border-radius: $radius-md;
+  background-color: $color-bg-highlight;
+}
+
+.infoSkeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: $spacing-md;
+  flex: 1;
+}
+
+.lineSkeleton {
+  height: 20px;
+  border-radius: $radius-sm;
+  background-color: $color-bg-highlight;
+}
+
+.titleSkeleton {
+  width: 50%;
+  height: 36px;
+}
+
+.metaSkeleton {
+  width: 30%;
+}
+
+.error {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-error;
+}
+
+.empty {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+
+  p {
+    margin-bottom: $spacing-md;
+  }
+}
+
+.emptyLink {
+  display: inline-block;
+  padding: $spacing-md $spacing-xl;
+  background-color: $color-primary;
+  color: $color-bg-primary;
+  border-radius: $radius-full;
+  font-weight: $font-weight-bold;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-primary-light;
+    color: $color-bg-primary;
+  }
+}

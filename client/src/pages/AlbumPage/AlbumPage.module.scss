@@ -1,0 +1,213 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-2xl;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: $spacing-xl;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.header {
+  display: flex;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-2xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border;
+}
+
+.coverWrapper {
+  flex-shrink: 0;
+  width: 232px;
+  height: 232px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background-color: $color-bg-tertiary;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.coverPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 64px;
+  color: $color-text-subdued;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.type {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+}
+
+.artist {
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.verified {
+  color: $color-primary;
+  font-size: $font-size-base;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-tertiary;
+  }
+}
+
+.trackNumber {
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+  font-size: $font-size-base;
+  color: $color-text-subdued;
+}
+
+.trackInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.trackTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackPlays {
+  flex-shrink: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.trackDuration {
+  flex-shrink: 0;
+  font-size: $font-size-sm;
+  color: $color-text-subdued;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalPlays {
+  padding: $spacing-lg $spacing-md $spacing-md;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border-top: 1px solid $color-border;
+  margin-top: $spacing-md;
+}
+
+.headerSkeleton {
+  display: flex;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-2xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border;
+}
+
+.coverSkeleton {
+  flex-shrink: 0;
+  width: 232px;
+  height: 232px;
+  border-radius: $radius-md;
+  background-color: $color-bg-highlight;
+}
+
+.infoSkeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: $spacing-md;
+  flex: 1;
+}
+
+.lineSkeleton {
+  height: 20px;
+  border-radius: $radius-sm;
+  background-color: $color-bg-highlight;
+}
+
+.titleSkeleton {
+  width: 60%;
+  height: 36px;
+}
+
+.artistSkeleton {
+  width: 40%;
+}
+
+.error {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-error;
+}
+
+.empty {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+}

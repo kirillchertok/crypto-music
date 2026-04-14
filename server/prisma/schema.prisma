@@ -1,0 +1,411 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── ENUMS ──────────────────────────────────────────
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum ListeningStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum LogAction {
+  INSERT
+  UPDATE
+  DELETE
+}
+
+enum LogEntity {
+  USER
+  TRACK
+  ALBUM
+  PLAYLIST
+  LISTENING
+  SUBSCRIPTION
+  PAYOUT
+  ARTIST_BALANCE
+  SYSTEM_SETTINGS
+  GENRE
+}
+
+// ─── USERS ──────────────────────────────────────────
+
+model User {
+  id            String   @id @default(uuid())
+  email         String?  @unique
+  phone         String?  @unique
+  username      String   @unique
+  passwordHash  String
+  firstName     String?
+  lastName      String?
+  location      String?
+  avatarPath    String?
+  role          UserRole @default(USER)
+  isArtist      Boolean  @default(false)
+  isBanned      Boolean  @default(false)
+  banReason     String?
+  walletAddress String?  @unique
+  tokenVersion  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  artistProfile  ArtistProfile?
+  subscription   Subscription?
+  playlists      Playlist[]
+  listenings     Listening[]
+  favoriteTracks UserFavoriteTrack[]
+  favoritePlaylists PlaylistFavorite[]
+
+  @@index([email])
+  @@index([walletAddress])
+}
+
+model ArtistProfile {
+  id         String  @id @default(uuid())
+  userId     String  @unique
+  artistName String  @unique
+  bio        String?
+  isVerified Boolean @default(false)
+
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tracks            Track[]
+  albums            Album[]
+  balance           ArtistBalance?
+  genres            ArtistGenre[]
+  trackCoArtist     TrackCoArtist[]
+  albumCoArtist     AlbumCoArtist[]
+
+  @@index([artistName])
+}
+
+model ArtistBalance {
+  id               String   @id @default(uuid())
+  artistId         String   @unique
+  totalEarned      Int      @default(0)
+  totalPaid        Int      @default(0)
+  availableBalance Int      @default(0)
+  updatedAt        DateTime @updatedAt
+
+  artist ArtistProfile @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@index([availableBalance])
+}
+
+// ─── GENRES ─────────────────────────────────────────
+
+model Genre {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  artistGenres ArtistGenre[]
+  trackGenres  TrackGenre[]
+  albumGenres  AlbumGenre[]
+
+  @@index([slug])
+}
+
+model ArtistGenre {
+  id       String @id @default(uuid())
+  artistId String
+  genreId  String
+
+  artist ArtistProfile @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  genre  Genre         @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@unique([artistId, genreId])
+  @@index([artistId])
+  @@index([genreId])
+}
+
+model TrackGenre {
+  id      String @id @default(uuid())
+  trackId String
+  genreId String
+
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@unique([trackId, genreId])
+  @@index([trackId])
+  @@index([genreId])
+}
+
+model AlbumGenre {
+  id      String @id @default(uuid())
+  albumId String
+  genreId String
+
+  album Album @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@unique([albumId, genreId])
+  @@index([albumId])
+  @@index([genreId])
+}
+
+// ─── CO-ARTISTS ─────────────────────────────────────
+
+model TrackCoArtist {
+  id       String @id @default(uuid())
+  trackId  String
+  artistId String
+  order    Int    @default(0)
+
+  track  Track         @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  artist ArtistProfile @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@unique([trackId, artistId])
+  @@index([trackId])
+  @@index([artistId])
+}
+
+model AlbumCoArtist {
+  id       String @id @default(uuid())
+  albumId  String
+  artistId String
+  order    Int    @default(0)
+
+  album  Album         @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  artist ArtistProfile @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@unique([albumId, artistId])
+  @@index([albumId])
+  @@index([artistId])
+}
+
+// ─── MUSIC ──────────────────────────────────────────
+
+model Track {
+  id            String   @id @default(uuid())
+  title         String
+  artistId      String
+  albumId       String?
+  trackOrder    Int      @default(0)
+  duration      Int
+  filePath      String
+  coverPath     String?
+  fileSize      Int
+  mimeType      String   @default("audio/mpeg")
+  playsCount    Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  artist         ArtistProfile       @relation(fields: [artistId], references: [id])
+  album          Album?              @relation(fields: [albumId], references: [id])
+  listenings     Listening[]
+  playlistTracks PlaylistTrack[]
+  favoritedBy    UserFavoriteTrack[]
+  genres         TrackGenre[]
+  coArtists      TrackCoArtist[]
+
+  @@index([artistId])
+  @@index([title])
+  @@index([albumId, trackOrder])
+}
+
+model Album {
+  id          String   @id @default(uuid())
+  title       String
+  artistId    String
+  coverPath   String?
+  releaseDate DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  artist    ArtistProfile  @relation(fields: [artistId], references: [id])
+  tracks    Track[]
+  genres    AlbumGenre[]
+  coArtists AlbumCoArtist[]
+
+  @@index([artistId])
+}
+
+// ─── PLAYLISTS ──────────────────────────────────────
+
+model Playlist {
+  id        String   @id @default(uuid())
+  title     String
+  userId    String
+  coverPath String?
+  isDefault Boolean  @default(false)
+  isPublic  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tracks          PlaylistTrack[]
+  favoritedBy     PlaylistFavorite[]
+
+  @@index([userId])
+  @@index([isPublic])
+}
+
+model PlaylistFavorite {
+  id         String   @id @default(uuid())
+  userId     String
+  playlistId String
+  addedAt    DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  playlist Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, playlistId])
+  @@index([userId])
+  @@index([playlistId])
+}
+
+model PlaylistTrack {
+  id         String   @id @default(uuid())
+  playlistId String
+  trackId    String
+  order      Int
+  addedAt    DateTime @default(now())
+
+  playlist Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  track    Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([playlistId, trackId])
+  @@index([playlistId])
+}
+
+model UserFavoriteTrack {
+  id      String   @id @default(uuid())
+  userId  String
+  trackId String
+  addedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, trackId])
+}
+
+// ─── LISTENINGS ─────────────────────────────────────
+
+model Listening {
+  id              String          @id @default(uuid())
+  userId          String
+  trackId         String
+  status          ListeningStatus @default(IN_PROGRESS)
+  heartbeats      Int             @default(0)
+  startedAt       DateTime        @default(now())
+  lastHeartbeatAt DateTime?
+  completedAt     DateTime?
+
+  user  User  @relation(fields: [userId], references: [id])
+  track Track @relation(fields: [trackId], references: [id])
+
+  @@index([userId, trackId, startedAt])
+  @@index([trackId, completedAt])
+  @@index([status, lastHeartbeatAt])
+}
+
+// ─── SUBSCRIPTION ───────────────────────────────────
+
+model Subscription {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  status             SubscriptionStatus @default(ACTIVE)
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  txSignature        String?
+  amountSol          Float?
+  fixedSolRate       Float?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([status, currentPeriodEnd])
+}
+
+// ─── CRYPTO PAYOUTS ─────────────────────────────────
+
+model Payout {
+  id              String       @id @default(uuid())
+  artistId        String
+  adminId         String
+  amount          Int
+  listeningsCount Int
+  periodStart     DateTime
+  periodEnd       DateTime
+  status          PayoutStatus @default(PENDING)
+  txSignature     String?
+  errorMessage    String?
+  createdAt       DateTime     @default(now())
+
+  @@index([artistId])
+  @@index([adminId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ─── SYSTEM SETTINGS ────────────────────────────────
+
+model SystemSettings {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+
+  @@index([key])
+}
+
+// ─── AUDIT LOG ──────────────────────────────────────
+
+model AuditLog {
+  id        String    @id @default(uuid())
+  entity    LogEntity
+  entityId  String
+  action    LogAction
+  oldData   Json?
+  newData   Json?
+  userId    String?
+  ipAddress String?
+  userAgent String?
+  metadata  Json?
+  createdAt DateTime  @default(now())
+
+  @@index([entity, entityId])
+  @@index([entity, createdAt])
+  @@index([userId])
+  @@index([action])
+}
+
+// ─── ADMIN WALLETS ──────────────────────────────────
+
+model AdminWallet {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  walletAddress String   @unique
+  addedBy       String
+  addedAt       DateTime @default(now())
+
+  @@index([walletAddress])
+}

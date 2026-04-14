@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "verbatimModuleSyntax": false,
+    "erasableSyntaxOnly": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "esModuleInterop": true,
+    "module": "ES2022",
+    "moduleResolution": "bundler"
+  },
+  "include": ["src", "src/setupTests.ts", "src/jest-types.d.ts"]
+}

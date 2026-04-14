@@ -1,0 +1,218 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-2xl;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-2xl;
+}
+
+.title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+}
+
+.settingsBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-bg-tertiary;
+  color: $color-text-secondary;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-border-light;
+    color: $color-text-primary;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.card {
+  background-color: $color-bg-secondary;
+  border-radius: $radius-lg;
+  padding: $spacing-2xl;
+}
+
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-2xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border;
+}
+
+.avatarWrapper {
+  position: relative;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  font-weight: $font-weight-bold;
+  color: $color-bg-primary;
+}
+
+.avatarImg {
+  width: 160px;
+  height: 160px;
+  border-radius: $radius-full;
+  object-fit: cover;
+}
+
+.username {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.role {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md 0;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-subdued;
+}
+
+.value {
+  font-size: $font-size-base;
+  color: $color-text-primary;
+}
+
+.success {
+  color: $color-success;
+  font-weight: $font-weight-medium;
+}
+
+/* Wallet styles */
+.walletConnected {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background-color: rgba($color-success, 0.1);
+  border-radius: $radius-md;
+}
+
+.walletIcon {
+  width: 24px;
+  height: 24px;
+  color: $color-success;
+}
+
+.walletStatus {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-success;
+  margin-bottom: 2px;
+}
+
+.walletAddress {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  font-family: monospace;
+}
+
+.walletNotConnected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background-color: $color-bg-tertiary;
+  border-radius: $radius-md;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.linkBtn {
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-primary;
+  color: $color-bg-primary;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  text-decoration: none;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-primary-light;
+  }
+}
+
+.becomeArtistBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  background-color: $color-primary;
+  color: $color-bg-primary;
+  border-radius: $radius-full;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  text-decoration: none;
+  transition: all $transition-fast;
+  margin-top: $spacing-lg;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background-color: $color-primary-light;
+    transform: translateY(-2px);
+  }
+}

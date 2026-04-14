@@ -1,0 +1,129 @@
+@use '../../../styles/variables' as *;
+
+.container {
+    position: relative;
+    display: inline-block;
+}
+
+.input {
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: all $transition-fast;
+    min-width: 140px;
+    text-align: left;
+
+    &:hover {
+        background-color: $color-bg-highlight;
+    }
+}
+
+.calendar {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background-color: $color-bg-secondary;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    z-index: $z-dropdown;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.15s ease;
+    width: 280px;
+}
+
+.calendarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+}
+
+.monthTitle {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+}
+
+.monthBtn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    color: $color-text-secondary;
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-tertiary;
+        color: $color-text-primary;
+    }
+}
+
+.daysGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.dayName {
+    font-size: $font-size-xs;
+    color: $color-text-subdued;
+    text-align: center;
+    padding: $spacing-xs 0;
+    font-weight: $font-weight-medium;
+}
+
+.day {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $color-bg-tertiary;
+    }
+}
+
+.otherMonth {
+    color: $color-text-subdued;
+    opacity: 0.4;
+}
+
+.today {
+    background-color: $color-bg-highlight;
+    font-weight: $font-weight-bold;
+}
+
+.selected {
+    background-color: $color-primary;
+    color: $color-bg-primary;
+    font-weight: $font-weight-bold;
+
+    &:hover {
+        background-color: $color-primary-light;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

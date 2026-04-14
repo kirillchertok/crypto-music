@@ -1,0 +1,98 @@
+@use '../../styles/variables' as *;
+
+.container {
+    padding: $spacing-2xl;
+    padding-bottom: 120px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-xl;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+}
+
+.error {
+    text-align: center;
+    padding: $spacing-3xl;
+    color: $color-error;
+
+    p {
+        margin-bottom: $spacing-md;
+    }
+}
+
+.retryButton {
+    padding: $spacing-sm $spacing-lg;
+    background-color: $color-primary;
+    color: $color-bg-primary;
+    border-radius: $radius-full;
+    font-weight: $font-weight-bold;
+    transition: background-color $transition-fast;
+
+    &:hover {
+        background-color: $color-primary-light;
+    }
+
+    &:active {
+        background-color: $color-primary-dark;
+    }
+}
+
+.empty {
+    text-align: center;
+    padding: $spacing-3xl;
+    color: $color-text-secondary;
+
+    p:first-child {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-md;
+    }
+}
+
+.emptyHint {
+    font-size: $font-size-sm;
+    color: $color-text-subdued;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-lg;
+    margin-top: $spacing-xl;
+    padding: $spacing-lg 0;
+}
+
+.pageButton {
+    padding: $spacing-sm $spacing-lg;
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border-radius: $radius-full;
+    font-weight: $font-weight-medium;
+    transition: all $transition-fast;
+
+    &:hover:not(:disabled) {
+        background-color: $color-border-light;
+    }
+
+    &:active:not(:disabled) {
+        background-color: $color-bg-highlight;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.pageInfo {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+}

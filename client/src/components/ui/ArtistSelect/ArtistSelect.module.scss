@@ -1,0 +1,145 @@
+@use '../../../styles/variables' as *;
+
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.selectedList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+}
+
+.selectedChip {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    background-color: $color-primary;
+    color: $color-bg-primary;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+}
+
+.removeChip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: none;
+    color: $color-bg-primary;
+    opacity: 0.7;
+    border-radius: $radius-full;
+    transition: all $transition-fast;
+
+    &:hover {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.2);
+    }
+}
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchIcon {
+    position: absolute;
+    left: $spacing-md;
+    color: $color-text-subdued;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+.input {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    padding-left: calc($spacing-md + 16px + $spacing-xs);
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    outline: none;
+
+    &:focus {
+        border-color: $color-primary;
+    }
+
+    &::placeholder {
+        color: $color-text-subdued;
+    }
+}
+
+.spinner {
+    position: absolute;
+    right: $spacing-md;
+    width: 14px;
+    height: 14px;
+    border: 2px solid $color-bg-highlight;
+    border-top-color: $color-primary;
+    border-radius: $radius-full;
+    animation: spin 0.6s linear infinite;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: $color-bg-secondary;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    overflow: hidden;
+    z-index: $z-dropdown;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    margin-top: 4px;
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    background: none;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+    text-align: left;
+    transition: background-color $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-tertiary;
+    }
+}
+
+.artistName {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+}
+
+.verifiedIcon {
+    color: $color-primary;
+    width: 14px;
+    height: 14px;
+}
+
+.dropdownEmpty {
+    padding: $spacing-md;
+    text-align: center;
+    color: $color-text-subdued;
+    font-size: $font-size-sm;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,292 @@
+@use '../../styles/variables' as *;
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background-color: transparent;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-tertiary;
+  }
+
+  &:hover .playButton {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  &:hover .actions {
+    opacity: 1;
+  }
+}
+
+.coverWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-sm;
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-bg-tertiary;
+  font-size: $font-size-lg;
+}
+
+.playButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: $color-primary;
+  font-size: $font-size-base;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: $color-primary-light;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+
+  .card:hover & {
+    color: $color-primary;
+  }
+}
+
+.artist {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.artistName {
+  display: inline;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  transition: color $transition-fast;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.verified {
+  color: $color-primary;
+  font-size: $font-size-xs;
+  flex-shrink: 0;
+}
+
+.album {
+  display: inline;
+  font-size: $font-size-sm;
+  color: $color-text-subdued;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.genre {
+  display: inline-block;
+  padding: 2px $spacing-sm;
+  background-color: $color-bg-highlight;
+  border-radius: 4px;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  margin-top: $spacing-xs;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-xs;
+  flex-shrink: 0;
+}
+
+.duration {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.plays {
+  font-size: $font-size-xs;
+  color: $color-text-subdued;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity $transition-fast;
+}
+
+.quickAddBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: $color-text-secondary;
+  font-size: $font-size-base;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-highlight;
+    color: $color-text-primary;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.quickAddBtnActive {
+  color: $color-success;
+
+  &:hover {
+    color: $color-success;
+    background-color: rgba($color-success, 0.1);
+  }
+}
+
+.menuWrapper {
+  position: relative;
+}
+
+.menuBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-highlight;
+    color: $color-text-primary;
+  }
+}
+
+.menuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-dropdown - 1;
+}
+
+.menuDropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-sm;
+  z-index: $z-dropdown;
+  width: 260px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: slideUp 0.15s ease;
+}
+
+.menuTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  padding: $spacing-xs $spacing-sm $spacing-sm;
+  border-bottom: 1px solid $color-border;
+  margin-bottom: $spacing-xs;
+}
+
+.menuList {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  background: none;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  border-radius: $radius-sm;
+  transition: background-color $transition-fast;
+  text-align: left;
+
+  &:hover {
+    background-color: $color-bg-tertiary;
+  }
+}
+
+.menuItemText {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuItemCount {
+  font-size: $font-size-xs;
+  color: $color-text-subdued;
+}
+
+.menuEmpty {
+  padding: $spacing-md;
+  text-align: center;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}

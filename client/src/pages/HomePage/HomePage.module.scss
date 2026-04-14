@@ -1,0 +1,77 @@
+@use '../../styles/variables' as *;
+
+.container {
+    padding: $spacing-xl;
+    padding-bottom: 120px; // Space for player
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.loading,
+.error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    font-size: $font-size-lg;
+    color: $color-text-secondary;
+}
+
+.error {
+    color: $color-error;
+}
+
+.section {
+    margin-bottom: $spacing-2xl;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-lg;
+}
+
+.title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+}
+
+.moreLink {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+        color: $color-primary;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: $spacing-lg;
+}
+
+.list {
+    display: flex;
+    gap: $spacing-md;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: $spacing-sm 0;
+    scrollbar-width: none;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

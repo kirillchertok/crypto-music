@@ -1,0 +1,286 @@
+@use '../../styles/variables' as *;
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: $z-modal;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal {
+    background-color: $color-bg-secondary;
+    border-radius: $radius-lg;
+    padding: $spacing-2xl;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.2s ease;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-xl;
+}
+
+.title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+}
+
+.closeBtn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    color: $color-text-secondary;
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-tertiary;
+        color: $color-text-primary;
+    }
+}
+
+.error {
+    padding: $spacing-md;
+    background-color: $color-error-bg;
+    color: $color-error;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-lg;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+}
+
+.label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+}
+
+.input {
+    padding: $spacing-md;
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    font-size: $font-size-base;
+    outline: none;
+
+    &:focus {
+        border-color: $color-border;
+    }
+}
+
+.genresSection {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.genresGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+}
+
+.genreBtn {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-bg-tertiary;
+    color: $color-text-secondary;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    transition: all $transition-fast;
+
+    &:hover:not(:disabled) {
+        background-color: $color-bg-highlight;
+        color: $color-text-primary;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.genreBtnActive {
+    background-color: $color-primary;
+    color: $color-bg-primary;
+    border-color: $color-primary;
+
+    &:hover {
+        background-color: $color-primary-light;
+    }
+}
+
+.coverSection {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.coverPreview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+}
+
+.coverPreview img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: $radius-md;
+}
+
+.coverPlaceholder {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-bg-tertiary;
+    border-radius: $radius-md;
+    font-size: 48px;
+}
+
+.changeCoverBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-highlight;
+    }
+}
+
+.hiddenInput {
+    display: none;
+}
+
+.actions {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rightActions {
+    display: flex;
+    gap: $spacing-md;
+}
+
+/* Порядок треков */
+.tracksOrderSection {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.tracksOrderList {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+}
+
+.trackOrderItem {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-bg-tertiary;
+    border-radius: $radius-md;
+    cursor: grab;
+    transition: all $transition-fast;
+
+    &.trackDragging {
+        opacity: 0.4;
+    }
+
+    &:hover {
+        background-color: $color-bg-highlight;
+    }
+}
+
+.dragHandle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: $color-text-subdued;
+    flex-shrink: 0;
+    cursor: grab;
+
+    &:hover {
+        color: $color-text-primary;
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.trackOrderNumber {
+    width: 24px;
+    text-align: center;
+    font-size: $font-size-sm;
+    color: $color-text-subdued;
+    flex-shrink: 0;
+}
+
+.trackOrderTitle {
+    flex: 1;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

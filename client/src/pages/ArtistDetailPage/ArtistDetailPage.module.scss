@@ -1,0 +1,257 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-2xl;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+
+/* Header */
+.header {
+  margin-bottom: $spacing-2xl;
+}
+
+.avatarSection {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-lg;
+}
+
+.avatar,
+.avatarPlaceholder {
+  width: 232px;
+  height: 232px;
+  border-radius: $radius-full;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatarPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  font-weight: $font-weight-bold;
+  color: $color-bg-primary;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+}
+
+.artistInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  align-items: flex-start;
+}
+
+.artistName {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  margin: 0;
+}
+
+.genres {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.genre {
+  padding: $spacing-xs $spacing-md;
+  background-color: $color-bg-tertiary;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.playBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-2xl;
+  background-color: $color-primary;
+  color: $color-bg-primary;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-primary-light;
+    transform: scale(1.04);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.bio {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+  border-bottom: 1px solid $color-border;
+  padding-bottom: $spacing-sm;
+}
+
+.tab {
+  padding: $spacing-sm $spacing-md;
+  background: none;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: $color-bg-tertiary;
+  }
+}
+
+.tabActive {
+  background-color: $color-text-primary;
+  color: $color-bg-primary;
+
+  &:hover {
+    background-color: $color-text-primary;
+    color: $color-bg-primary;
+  }
+}
+
+/* Lists */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Albums */
+.albumsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: $spacing-lg;
+}
+
+.albumCard {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  transition: transform $transition-fast;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.albumCover,
+.albumCoverPlaceholder {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: $radius-md;
+  object-fit: cover;
+}
+
+.albumCoverPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background-color: $color-bg-tertiary;
+}
+
+.albumTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.albumMeta {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+}
+
+/* Recommendations */
+.recommendations {
+  margin-top: $spacing-2xl;
+  padding-top: $spacing-xl;
+  border-top: 1px solid $color-border;
+}
+
+.sectionTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-lg;
+}
+
+.recommendedArtists {
+  display: flex;
+  gap: $spacing-lg;
+  overflow-x: auto;
+  padding-bottom: $spacing-sm;
+}
+
+.recommendedArtist {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  text-decoration: none;
+  color: inherit;
+  transition: transform $transition-fast;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.recommendedAvatar {
+  width: 100px;
+  height: 100px;
+  border-radius: $radius-full;
+  background-color: $color-bg-tertiary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-secondary;
+}
+
+.recommendedName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-align: center;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.error {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-error;
+}

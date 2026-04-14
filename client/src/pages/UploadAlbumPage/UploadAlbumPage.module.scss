@@ -1,0 +1,347 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-2xl;
+  max-width: 700px;
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+
+.title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-2xl;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+/* Cover */
+.coverUpload {
+  display: flex;
+  justify-content: center;
+}
+
+.coverPreview {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.removeCover {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: $color-text-primary;
+  border-radius: $radius-full;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+}
+
+.coverPlaceholder {
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-bg-tertiary;
+  border: 2px dashed $color-border;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $color-text-subdued;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+}
+
+.uploadIcon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: $spacing-sm;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-subdued;
+  font-weight: $font-weight-medium;
+}
+
+/* Genres */
+.genresSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.genresGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.genreBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-bg-tertiary;
+  color: $color-text-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.genreBtnActive {
+  background-color: $color-primary;
+  color: $color-bg-primary;
+  border-color: $color-primary;
+
+  &:hover {
+    background-color: $color-primary-light;
+    border-color: $color-primary-light;
+  }
+}
+
+/* Album co-artists */
+.coArtistsSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+/* Collapsible header */
+.collapsibleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $spacing-sm 0;
+  background: none;
+  border: none;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Track co-artists */
+.trackCoArtists {
+  width: 100%;
+  margin-top: $spacing-sm;
+}
+
+.trackCoArtistsToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $spacing-xs 0;
+  background: none;
+  border: none;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Tracks */
+.tracksSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.tracksHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tracksTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+}
+
+.addTrackBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-bg-tertiary;
+  color: $color-text-secondary;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-highlight;
+    color: $color-text-primary;
+  }
+}
+
+.trackRow {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.trackNumber {
+  width: 24px;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-subdued;
+  flex-shrink: 0;
+  padding-top: $spacing-sm;
+}
+
+.trackFields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.trackTitleInput {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-bg-tertiary;
+  color: $color-text-primary;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+
+  &:focus {
+    border-color: $color-primary;
+    outline: none;
+  }
+
+  &::placeholder {
+    color: $color-text-subdued;
+  }
+}
+
+.trackFileBtn {
+  display: inline-block;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-bg-highlight;
+  color: $color-text-secondary;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+  align-self: flex-start;
+
+  &:hover {
+    background-color: $color-border-light;
+    color: $color-text-primary;
+  }
+}
+
+.fileSelected {
+  color: $color-text-primary;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.removeTrackBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: $color-text-subdued;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-highlight;
+    color: $color-error;
+  }
+}
+
+/* Messages */
+.error,
+.success {
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  text-align: center;
+}
+
+.error {
+  background-color: $color-error-bg;
+  color: $color-error;
+}
+
+.success {
+  background-color: $color-success-bg;
+  color: $color-success;
+}

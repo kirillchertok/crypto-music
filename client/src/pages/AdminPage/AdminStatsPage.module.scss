@@ -1,0 +1,66 @@
+@use '../../styles/variables' as *;
+
+.container {
+  padding: $spacing-lg 0;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xl;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-secondary;
+}
+
+.error {
+  color: $color-error;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-2xl;
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-lg;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+}
+
+.summaryValue {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.summaryLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: center;
+}
+
+.chartSection {
+  margin-bottom: $spacing-2xl;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  padding: $spacing-xl;
+}
+
+.chartTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-xl;
+}

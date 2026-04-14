@@ -1,0 +1,358 @@
+@use '../../styles/variables' as *;
+
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-xl $spacing-2xl $spacing-lg $spacing-2xl;
+  background-color: $color-bg-secondary;
+  border-top: 1px solid $color-border;
+  z-index: $z-sticky;
+}
+
+.trackInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  flex: 0 0 25%;
+  min-width: 220px;
+}
+
+.cover {
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-md;
+  object-fit: cover;
+}
+
+.info {
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.artist {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.controlButtons {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+}
+
+.controlBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.controlBtn.active {
+  color: $color-primary;
+}
+
+.playBtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-text-primary;
+  color: $color-bg-primary;
+  font-size: $font-size-lg;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    transform: scale(1.1);
+    background-color: $color-primary;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  width: 100%;
+}
+
+.time {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBar {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: $color-bg-highlight;
+  border-radius: $radius-full;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background-color: $color-text-primary;
+    border-radius: $radius-full;
+    cursor: pointer;
+    transition: transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex: 0 0 15%;
+  min-width: 160px;
+  justify-content: flex-end;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex: 0 0 auto;
+  min-width: 200px;
+  justify-content: flex-end;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.actionBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.actionBtnActive {
+  color: $color-primary;
+}
+
+.playlistWrapper {
+  position: relative;
+}
+
+.playlistBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+}
+
+.playlistDropdown {
+  position: absolute;
+  bottom: calc(100% + $spacing-sm);
+  right: 0;
+  width: 260px;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.playlistTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: 0 0 $spacing-sm 0;
+}
+
+.playlistList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.playlistItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  padding: $spacing-sm;
+  background: none;
+  border: none;
+  color: $color-text-primary;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-bg-tertiary;
+  }
+}
+
+.playlistItemText {
+  flex: 1;
+  text-align: left;
+  font-size: $font-size-sm;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlistEmpty {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: center;
+  padding: $spacing-md 0;
+  margin: 0;
+}
+
+.volumeIcon {
+  font-size: $font-size-xl;
+  background: none;
+  color: $color-text-secondary;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: $radius-full;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.volumeBar {
+  width: 130px;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: $color-bg-highlight;
+  border-radius: $radius-full;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background-color: $color-text-primary;
+    border-radius: $radius-full;
+    cursor: pointer;
+    transition: transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+/* Кнопка закрытия */
+.closeBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: $color-text-secondary;
+  font-size: $font-size-xl;
+  border-radius: $radius-full;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+  margin-left: $spacing-sm;
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: $color-bg-tertiary;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}

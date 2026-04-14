@@ -1,0 +1,168 @@
+@use '../../styles/variables' as *;
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: $z-modal;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal {
+    background-color: $color-bg-secondary;
+    border-radius: $radius-lg;
+    padding: $spacing-2xl;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.2s ease;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-xl;
+}
+
+.title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+}
+
+.closeBtn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    color: $color-text-secondary;
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-tertiary;
+        color: $color-text-primary;
+    }
+}
+
+.error {
+    padding: $spacing-md;
+    background-color: $color-error-bg;
+    color: $color-error;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-lg;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+}
+
+.coverSection {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.audioSection {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.audioBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-highlight;
+    }
+}
+
+.label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+}
+
+.coverPreview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+}
+
+.coverPreview img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: $radius-md;
+}
+
+.coverPlaceholder {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-bg-tertiary;
+    border-radius: $radius-md;
+    font-size: 48px;
+}
+
+.changeCoverBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: $spacing-sm $spacing-md;
+    background-color: $color-bg-tertiary;
+    color: $color-text-primary;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+        background-color: $color-bg-highlight;
+    }
+}
+
+.hiddenInput {
+    display: none;
+}
+
+.actions {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: flex-end;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
