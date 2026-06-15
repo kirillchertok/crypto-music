@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/require-await */
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { AlbumsService } from '../albums.service';
 import { PrismaService } from '../../../database/prisma.service';
@@ -32,6 +32,18 @@ describe('AlbumsService', () => {
       update: jest.fn(),
       create: jest.fn(),
     },
+    genre: {
+      findMany: jest.fn(),
+    },
+    albumGenre: {
+      createMany: jest.fn(),
+    },
+    trackGenre: {
+      createMany: jest.fn(),
+    },
+    albumCoArtist: {
+      createMany: jest.fn(),
+    },
     $transaction: jest.fn((cb) => {
       const mockTx = {
         album: { create: mockPrisma.album.create },
@@ -39,6 +51,10 @@ describe('AlbumsService', () => {
           create: mockPrisma.track.create,
           update: mockPrisma.track.update,
         },
+        genre: { findMany: mockPrisma.genre.findMany },
+        albumGenre: { createMany: mockPrisma.albumGenre.createMany },
+        trackGenre: { createMany: mockPrisma.trackGenre.createMany },
+        albumCoArtist: { createMany: mockPrisma.albumCoArtist.createMany },
       };
       return cb(mockTx);
     }),
@@ -345,10 +361,57 @@ describe('AlbumsService', () => {
 
     it('должен создать альбом с треками', async () => {
       mockPrisma.artistProfile.findUnique.mockResolvedValue(mockArtistProfile);
+
+      // Настраиваем моки для вызовов ВНУТРИ транзакции
+      const mockGenres = [{ id: 'g1', name: 'Rock' }];
+      let albumGenreCreateManyCalls = 0;
+      let trackGenreCreateManyCalls = 0;
+
       mockPrisma.$transaction.mockImplementation(async (cb) => {
         const mockTx = {
-          album: { create: jest.fn().mockResolvedValue({ id: 'album-1' }) },
-          track: { create: jest.fn().mockResolvedValue({ id: 'track-1' }) },
+          album: {
+            create: jest.fn().mockResolvedValue({
+              id: 'album-1',
+              title: 'Album',
+              artistId: 'artist-1',
+              coverPath: 'covers/album.jpg',
+            }),
+          },
+          track: {
+            create: jest
+              .fn()
+              .mockResolvedValueOnce({
+                id: 'track-1',
+                title: 'Track 1',
+                artistId: 'artist-1',
+                albumId: 'album-1',
+              })
+              .mockResolvedValueOnce({
+                id: 'track-2',
+                title: 'Track 2',
+                artistId: 'artist-1',
+                albumId: 'album-1',
+              }),
+            update: jest.fn(),
+          },
+          genre: {
+            findMany: jest.fn().mockResolvedValue(mockGenres),
+          },
+          albumGenre: {
+            createMany: jest.fn().mockImplementation(() => {
+              albumGenreCreateManyCalls++;
+              return Promise.resolve({ count: 1 });
+            }),
+          },
+          trackGenre: {
+            createMany: jest.fn().mockImplementation(() => {
+              trackGenreCreateManyCalls++;
+              return Promise.resolve({ count: 1 });
+            }),
+          },
+          albumCoArtist: {
+            createMany: jest.fn().mockResolvedValue({ count: 0 }),
+          },
         };
         return cb(mockTx);
       });
@@ -357,7 +420,7 @@ describe('AlbumsService', () => {
         'user-1',
         {
           title: 'Album',
-          genreIds: ['g1'],
+          genres: ['Rock'],
           trackTitles: ['Track 1', 'Track 2'],
         },
         mockCoverFile,
@@ -365,9 +428,14 @@ describe('AlbumsService', () => {
       );
 
       expect(mockFilesService.saveCover).toHaveBeenCalledWith(mockCoverFile);
-      expect(mockGenresService.setAlbumGenres).toHaveBeenCalledWith('album-1', [
-        'g1',
-      ]);
+      expect(result).toHaveProperty('album');
+      expect(result).toHaveProperty('tracks');
+      expect(result.tracks).toHaveLength(2);
+
+      // Проверяем что albumGenre.createMany был вызван
+      expect(albumGenreCreateManyCalls).toBe(1);
+      // Проверяем что trackGenre.createMany был вызван для каждого трека
+      expect(trackGenreCreateManyCalls).toBe(2);
     });
 
     it('должен выбросить ошибку если нет профиля артиста', async () => {
@@ -380,22 +448,59 @@ describe('AlbumsService', () => {
 
     it('должен сохранить жанры треков если указаны', async () => {
       mockPrisma.artistProfile.findUnique.mockResolvedValue(mockArtistProfile);
+
+      const mockGenres = [{ id: 'g1', name: 'Rock' }];
+      let trackGenreCreateManyCalls = 0;
+      let genreFindManyCalls = 0;
+
       mockPrisma.$transaction.mockImplementation(async (cb) => {
         const mockTx = {
-          album: { create: jest.fn().mockResolvedValue({ id: 'album-1' }) },
-          track: { create: jest.fn().mockResolvedValue({ id: 'track-1' }) },
+          album: {
+            create: jest.fn().mockResolvedValue({
+              id: 'album-1',
+              title: 'Album',
+            }),
+          },
+          track: {
+            create: jest
+              .fn()
+              .mockResolvedValueOnce({ id: 'track-1', title: 'Track 1' })
+              .mockResolvedValueOnce({ id: 'track-2', title: 'Track 2' }),
+            update: jest.fn(),
+          },
+          genre: {
+            findMany: jest.fn().mockImplementation(() => {
+              genreFindManyCalls++;
+              return Promise.resolve(mockGenres);
+            }),
+          },
+          albumGenre: {
+            createMany: jest.fn().mockResolvedValue({ count: 1 }),
+          },
+          trackGenre: {
+            createMany: jest.fn().mockImplementation(() => {
+              trackGenreCreateManyCalls++;
+              return Promise.resolve({ count: 1 });
+            }),
+          },
+          albumCoArtist: {
+            createMany: jest.fn().mockResolvedValue({ count: 0 }),
+          },
         };
         return cb(mockTx);
       });
 
       await service.createAlbumWithTracks(
         'user-1',
-        { title: 'Album', genreIds: ['g1'] },
+        { title: 'Album', genres: ['Rock'] },
         undefined,
         mockTrackFiles,
       );
 
-      expect(mockGenresService.setTrackGenres).toHaveBeenCalled();
+      // Проверяем что genre.findMany был вызван
+      expect(genreFindManyCalls).toBeGreaterThan(0);
+      // Проверяем что trackGenre.createMany был вызван для каждого трека
+      expect(trackGenreCreateManyCalls).toBe(2);
     });
   });
 });

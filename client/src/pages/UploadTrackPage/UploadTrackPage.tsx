@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { FiChevronDown, FiChevronUp, FiMusic, FiImage } from 'react-icons/fi';
+import { FiChevronDown, FiChevronUp, FiImage,FiMusic } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import * as yup from 'yup';
 

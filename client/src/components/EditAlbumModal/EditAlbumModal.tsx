@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
- 
+
 import { useCallback, useEffect, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { FiMenu, FiX } from 'react-icons/fi';
 
 import { albumsApi, AVAILABLE_GENRES } from '../../api/albums';
@@ -30,7 +32,8 @@ const EditAlbumModal: React.FC<EditAlbumModalProps> = ({ album, onClose, onSucce
         album.coverPath ? `/uploads/${album.coverPath}` : null
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
     const [tracks, setTracks] = useState(album.tracks || []);
     const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
@@ -77,12 +80,12 @@ const EditAlbumModal: React.FC<EditAlbumModalProps> = ({ album, onClose, onSucce
     const handleSave = useCallback(
         async (e: React.FormEvent) => {
             e.preventDefault();
-            setError(null);
             if (!title.trim()) {
-                setError('Введите название альбома');
+                toast.showToast('error', 'Введите название альбома');
                 return;
             }
             setIsSubmitting(true);
+            loader.show();
             try {
                 // Сохраняем метаданные альбома
                 await albumsApi.update(album.id, {
@@ -96,9 +99,10 @@ const EditAlbumModal: React.FC<EditAlbumModalProps> = ({ album, onClose, onSucce
                 }
                 onSuccess();
             } catch {
-                setError('Не удалось обновить альбом');
+                toast.showToast('error', 'Не удалось обновить альбом');
             } finally {
                 setIsSubmitting(false);
+                loader.hide();
             }
         },
         [title, selectedGenres, tracks, album.id, onSuccess]
@@ -135,7 +139,7 @@ const EditAlbumModal: React.FC<EditAlbumModalProps> = ({ album, onClose, onSucce
                     </button>
                 </div>
 
-                {error && <div className={styles.error}>{error}</div>}
+                {/* Inline errors moved to Toasts */}
 
                 <form
                     onSubmit={handleSave}

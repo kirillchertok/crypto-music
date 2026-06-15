@@ -2,6 +2,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 
 import type { RootState } from '../../store';
 import { useAppSelector } from '../../store/hooks';
+import { ROUTES } from '../../constants/routes';
 
 interface RequireAuthProps {
     children: React.ReactNode;
@@ -14,7 +15,7 @@ const RequireAuth: React.FC<RequireAuthProps> = ({ children }) => {
     if (!isAuthenticated) {
         return (
             <Navigate
-                to='/login'
+                to={ROUTES.LOGIN}
                 state={{ from: location }}
                 replace
             />

@@ -21,6 +21,8 @@ const WalletPage = lazy(() => import('./pages/WalletPage/WalletPage'));
 const SubscriptionPage = lazy(() => import('./pages/SubscriptionPage/SubscriptionPage'));
 const SearchResultsPage = lazy(() => import('./pages/SearchResultsPage/SearchResultsPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage'));
+const AdminPayoutsPage = lazy(() => import('./pages/AdminPayoutsPage/AdminPayoutsPage'));
+const AdminAdminsPage = lazy(() => import('./pages/AdminAdminsPage/AdminAdminsPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage/ProfilePage'));
 const ProfileSettingsPage = lazy(() => import('./pages/ProfileSettingsPage/ProfileSettingsPage'));
 const BecomeArtistPage = lazy(() => import('./pages/BecomeArtistPage/BecomeArtistPage'));
@@ -149,6 +151,22 @@ const AppRoutes: React.FC = () => {
                             element={
                                 <RequireAdmin>
                                     <AdminPage />
+                                </RequireAdmin>
+                            }
+                        />
+                        <Route
+                            path={ROUTES.ADMIN_PAYOUTS}
+                            element={
+                                <RequireAdmin>
+                                    <AdminPayoutsPage />
+                                </RequireAdmin>
+                            }
+                        />
+                        <Route
+                            path={ROUTES.ADMIN_ADMINS}
+                            element={
+                                <RequireAdmin>
+                                    <AdminAdminsPage />
                                 </RequireAdmin>
                             }
                         />

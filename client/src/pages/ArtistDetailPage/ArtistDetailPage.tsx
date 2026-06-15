@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useCallback, useEffect, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { FiPlay } from 'react-icons/fi';
 import { Link, useParams } from 'react-router-dom';
 
@@ -17,6 +19,8 @@ const ArtistDetailPage: React.FC = () => {
     const [artist, setArtist] = useState<ArtistDetail | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
     const [activeTab, setActiveTab] = useState<'top' | 'all' | 'albums'>('top');
     const dispatch = useAppDispatch();
     const user = useAppSelector(state => state.auth.user);
@@ -24,18 +28,27 @@ const ArtistDetailPage: React.FC = () => {
     useEffect(() => {
         if (!id) {
             setError('ID артиста не указан в URL');
+            toast.showToast('error', 'ID артиста не указан в URL');
             setIsLoading(false);
             return;
         }
 
         setIsLoading(true);
         setError(null);
+        loader.show();
 
         artistsApi
             .getDetail(id)
             .then(setArtist)
-            .catch(() => setError('Не удалось загрузить информацию об артисте'))
-            .finally(() => setIsLoading(false));
+            .catch(err => {
+                console.error(err);
+                setError('Не удалось загрузить информацию об артисте');
+                toast.showToast('error', 'Не удалось загрузить информацию об артисте');
+            })
+            .finally(() => {
+                setIsLoading(false);
+                loader.hide();
+            });
     }, [id]);
 
     const handlePlayRandom = useCallback(async () => {
@@ -122,7 +135,14 @@ const ArtistDetailPage: React.FC = () => {
                             artistsApi
                                 .getDetail(id)
                                 .then(setArtist)
-                                .catch(() => setError('Не удалось загрузить информацию об артисте'))
+                                .catch(err => {
+                                    console.error(err);
+                                    setError('Не удалось загрузить информацию об артисте');
+                                    toast.showToast(
+                                        'error',
+                                        'Не удалось загрузить информацию об артисте'
+                                    );
+                                })
                                 .finally(() => setIsLoading(false));
                         }
                     }}

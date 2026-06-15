@@ -1,4 +1,4 @@
-import { useCallback,useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     CartesianGrid,
@@ -15,6 +15,7 @@ import { Button } from '../../components/ui';
 import { ROUTES } from '../../constants/routes';
 import { useAppSelector } from '../../store/hooks';
 import styles from './ArtistStatsPage.module.scss';
+import { TOOLTIP_CONTENT_STYLE, DEFAULT_CHART_STROKE, PRIMARY_COLOR } from '../../styles/theme';
 
 interface DailyStat {
     date: string;
@@ -55,14 +56,12 @@ const ArtistStatsPage: React.FC = () => {
     const loadStats = useCallback(async () => {
         setIsLoading(true);
         try {
-            const [balanceData, statsData, topTracksData, uniqueData] = await Promise.all([
-                artistBalanceApi.getMyBalance(),
+            const [statsData, topTracksData, uniqueData] = await Promise.all([
                 artistBalanceApi.getStats(daysRange),
                 artistBalanceApi.getTopTracks(10),
                 artistBalanceApi.getUniqueListeners(),
             ]);
 
-            setBalance(balanceData);
             setStats(statsData);
             setTopTracks(topTracksData);
             setUniqueListeners(uniqueData.total);
@@ -113,24 +112,16 @@ const ArtistStatsPage: React.FC = () => {
             {/* Сводка */}
             <div className={styles.summary}>
                 <div className={styles.summaryCard}>
-                    <span className={styles.summaryValue}>{balance?.totalEarned ?? 0}</span>
-                    <span className={styles.summaryLabel}>Всего заработано</span>
-                </div>
-                <div className={styles.summaryCard}>
-                    <span className={styles.summaryValue}>{balance?.availableBalance ?? 0}</span>
-                    <span className={styles.summaryLabel}>Доступно к выплате</span>
-                </div>
-                <div className={styles.summaryCard}>
-                    <span className={styles.summaryValue}>{balance?.totalPaid ?? 0}</span>
-                    <span className={styles.summaryLabel}>Выплачено</span>
+                    <span className={styles.summaryValue}>{totalPlays}</span>
+                    <span className={styles.summaryLabel}>Прослушиваний за период</span>
                 </div>
                 <div className={styles.summaryCard}>
                     <span className={styles.summaryValue}>{uniqueListeners}</span>
                     <span className={styles.summaryLabel}>Уникальных слушателей</span>
                 </div>
                 <div className={styles.summaryCard}>
-                    <span className={styles.summaryValue}>{totalPlays}</span>
-                    <span className={styles.summaryLabel}>Прослушиваний за период</span>
+                    <span className={styles.summaryValue}>{topTracks.length}</span>
+                    <span className={styles.summaryLabel}>Треков в топе</span>
                 </div>
             </div>
 
@@ -161,33 +152,28 @@ const ArtistStatsPage: React.FC = () => {
                             <LineChart data={stats}>
                                 <CartesianGrid
                                     strokeDasharray='3 3'
-                                    stroke='#333'
+                                    stroke={DEFAULT_CHART_STROKE}
                                 />
                                 <XAxis
                                     dataKey='date'
                                     tickFormatter={formatDate}
-                                    stroke='#6a6a6a'
+                                    stroke={DEFAULT_CHART_STROKE}
                                     tick={{ fontSize: 12 }}
                                 />
                                 <YAxis
-                                    stroke='#6a6a6a'
+                                    stroke={DEFAULT_CHART_STROKE}
                                     tick={{ fontSize: 12 }}
                                     allowDecimals={false}
                                 />
                                 <Tooltip
                                     formatter={(value: unknown) => [`${value} прослушиваний`, '']}
                                     labelFormatter={(label: unknown) => formatDate(String(label))}
-                                    contentStyle={{
-                                        backgroundColor: '#181818',
-                                        border: '1px solid #333',
-                                        borderRadius: '8px',
-                                        color: '#fff',
-                                    }}
+                                    contentStyle={TOOLTIP_CONTENT_STYLE}
                                 />
                                 <Line
                                     type='monotone'
                                     dataKey='count'
-                                    stroke='#1db954'
+                                    stroke={PRIMARY_COLOR}
                                     strokeWidth={2}
                                     dot={false}
                                     activeDot={{ r: 6 }}

@@ -1,0 +1,140 @@
+@use '../../styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  padding: $spacing-xl;
+  color: $color-text-primary;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+}
+
+.subtitle {
+  color: $color-text-secondary;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-bg-secondary;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.walletRow,
+.actionsRow,
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  align-items: center;
+}
+
+.actionsRow {
+  justify-content: space-between;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: $spacing-md;
+}
+
+.summaryItem {
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  background: $color-bg-tertiary;
+  border: 1px solid $color-border;
+}
+
+.summaryLabel {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  margin-bottom: 6px;
+}
+
+.summaryValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-md;
+  align-items: center;
+}
+
+.listActions {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg-tertiary;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userName {
+  font-weight: $font-weight-semibold;
+}
+
+.userMeta {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: $color-primary;
+}
+
+.emptyState {
+  padding: $spacing-xl;
+  border-radius: $radius-md;
+  border: 1px dashed $color-border-light;
+  color: $color-text-secondary;
+  text-align: center;
+}
+
+.txInfo {
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  background: $color-bg-tertiary;
+  border: 1px solid $color-border;
+  word-break: break-all;
+}
+

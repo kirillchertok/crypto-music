@@ -55,6 +55,26 @@ export interface PaginationResult<T> {
   pagination: { page: number; limit: number; total: number; totalPages: number };
 }
 
+export interface PrepareAdminAdditionResponse {
+  userId: string;
+  walletAddress: string;
+  programId: string;
+}
+
+export interface ConfirmAdminAdditionResponse {
+  message: string;
+  walletAddress: string;
+  txSignature: string;
+  userId: string;
+}
+
+export interface ConfirmAdminAdditionResponse {
+  message: string;
+  walletAddress: string;
+  txSignature: string;
+  userId: string;
+}
+
 export const adminApi = {
   getUsers: async (params?: Record<string, unknown>): Promise<PaginationResult<AdminUser>> => {
     const { data } = await api.get('/admin/users', { params });
@@ -74,6 +94,19 @@ export const adminApi = {
   getLogs: async (params?: Record<string, unknown>): Promise<PaginationResult<AdminLog>> => {
     const { data } = await api.get('/admin/logs', { params });
     return { items: data.logs, pagination: data.pagination };
+  },
+
+  prepareAdminAddition: async (userId: string): Promise<PrepareAdminAdditionResponse> => {
+    const { data } = await api.post('/admin/admins/add', { userId });
+    return data;
+  },
+
+  confirmAdminAddition: async (
+    walletAddress: string,
+    txSignature: string,
+  ): Promise<ConfirmAdminAdditionResponse> => {
+    const { data } = await api.post('/admin/admins/confirm', { walletAddress, txSignature });
+    return data;
   },
 
   banUser: async (userId: string, reason?: string) => {

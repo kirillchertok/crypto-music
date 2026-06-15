@@ -1,0 +1,6 @@
+.skeletonList { display: flex; flex-direction: column; gap: 10px; }
+.skeletonItem { display: flex; gap: 12px; padding: 10px; align-items: center; border-radius: 8px; }
+.line { height: 12px; background: $color-bg-tertiary; border-radius: 6px; }
+.lineLeft { width: 55%; }
+.lineRight { width: 30%; }
+.pulse { animation: pulse 1.5s ease-in-out infinite; }

@@ -16,6 +16,10 @@ describe('authSlice', () => {
     role: 'USER',
     isArtist: false,
     avatarPath: null,
+    firstName: null,
+    lastName: null,
+    location: null,
+    phone: null,
   };
 
   const mockTokens: AuthTokens = {

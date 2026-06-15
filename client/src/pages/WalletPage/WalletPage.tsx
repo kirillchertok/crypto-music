@@ -1,6 +1,8 @@
 import { useWallet } from '@solana/wallet-adapter-react';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { useCallback, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 
 import { api } from '../../api/instance';
 import { Button } from '../../components/ui';
@@ -12,18 +14,17 @@ const WalletPage: React.FC = () => {
     const user = useAppSelector(state => state.auth.user);
     const [isLinking, setIsLinking] = useState(false);
     const [linkedWallet, setLinkedWallet] = useState<string | null>(null);
-    const [error, setError] = useState<string | null>(null);
-    const [success, setSuccess] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
 
     const handleLinkWallet = useCallback(async () => {
         if (!connected || !publicKey || !user || !signMessage) {
-            setError('Подключите кошелёк и войдите в аккаунт');
+            toast.showToast('error', 'Подключите кошелёк и войдите в аккаунт');
             return;
         }
 
         setIsLinking(true);
-        setError(null);
-        setSuccess(null);
+        loader.show();
 
         try {
             // Формируем сообщение для подписи
@@ -36,34 +37,34 @@ const WalletPage: React.FC = () => {
             // Отправляем на сервер для верификации
             void api.post('/wallet/link', {
                 walletAddress: publicKey.toBase58(),
-                signature: Buffer.from(signature).toString('base64'),
+                signature: btoa(String.fromCharCode(...signature)),
                 message,
             });
-
             setLinkedWallet(publicKey.toBase58());
-            setSuccess('Кошелёк успешно привязан');
+            toast.showToast('success', 'Кошелёк успешно привязан');
         } catch (err) {
             console.error('Ошибка привязки кошелька:', err);
-            setError('Не удалось привязать кошелёк');
+            toast.showToast('error', 'Не удалось привязать кошелёк');
         } finally {
             setIsLinking(false);
+            loader.hide();
         }
     }, [connected, publicKey, user, signMessage]);
 
     const handleUnlinkWallet = useCallback(async () => {
         setIsLinking(true);
-        setError(null);
-        setSuccess(null);
+        loader.show();
 
         try {
             await api.post('/wallet/unlink');
             setLinkedWallet(null);
-            setSuccess('Кошелёк отвязан');
+            toast.showToast('success', 'Кошелёк отвязан');
         } catch (err) {
             console.error('Ошибка отвязки кошелька:', err);
-            setError('Не удалось отвязать кошелёк');
+            toast.showToast('error', 'Не удалось отвязать кошелёк');
         } finally {
             setIsLinking(false);
+            loader.hide();
         }
     }, []);
 
@@ -135,8 +136,7 @@ const WalletPage: React.FC = () => {
                     )}
                 </div>
 
-                {error && <div className={styles.error}>{error}</div>}
-                {success && <div className={styles.success}>{success}</div>}
+                {/* Notifications handled by ToastProvider */}
             </div>
         </div>
     );

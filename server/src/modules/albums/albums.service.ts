@@ -317,7 +317,7 @@ export class AlbumsService {
         });
         if (genres.length > 0) {
           await tx.albumGenre.createMany({
-            data: genres.map(g => ({ albumId: album.id, genreId: g.id })),
+            data: genres.map((g) => ({ albumId: album.id, genreId: g.id })),
           });
         }
       }
@@ -368,7 +368,10 @@ export class AlbumsService {
           });
           if (trackGenres.length > 0) {
             await tx.trackGenre.createMany({
-              data: trackGenres.map(g => ({ trackId: track.id, genreId: g.id })),
+              data: trackGenres.map((g) => ({
+                trackId: track.id,
+                genreId: g.id,
+              })),
             });
           }
         }

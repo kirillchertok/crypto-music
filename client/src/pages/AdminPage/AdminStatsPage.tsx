@@ -16,6 +16,12 @@ import {
 import { adminStatsApi } from '../../api/adminStats';
 import ErrorState from '../../components/ErrorState/ErrorState';
 import styles from './AdminStatsPage.module.scss';
+import {
+    TOOLTIP_CONTENT_STYLE,
+    DEFAULT_CHART_STROKE,
+    CHART_GRID_STROKE,
+    PRIMARY_COLOR,
+} from '../../styles/theme';
 
 const COLORS = [
     '#1db954',
@@ -105,29 +111,22 @@ const AdminStatsPage: React.FC = () => {
                         <BarChart data={stats.listeningsByDay}>
                             <CartesianGrid
                                 strokeDasharray='3 3'
-                                stroke='#333'
+                                stroke={CHART_GRID_STROKE}
                             />
                             <XAxis
                                 dataKey='date'
-                                stroke='#6a6a6a'
+                                stroke={DEFAULT_CHART_STROKE}
                                 tick={{ fontSize: 11 }}
                             />
                             <YAxis
-                                stroke='#6a6a6a'
+                                stroke={DEFAULT_CHART_STROKE}
                                 tick={{ fontSize: 11 }}
                                 allowDecimals={false}
                             />
-                            <Tooltip
-                                contentStyle={{
-                                    backgroundColor: '#181818',
-                                    border: '1px solid #333',
-                                    borderRadius: '8px',
-                                    color: '#fff',
-                                }}
-                            />
+                            <Tooltip contentStyle={TOOLTIP_CONTENT_STYLE} />
                             <Bar
                                 dataKey='count'
-                                fill='#1db954'
+                                fill={PRIMARY_COLOR}
                                 radius={[4, 4, 0, 0]}
                             />
                         </BarChart>
@@ -149,29 +148,22 @@ const AdminStatsPage: React.FC = () => {
                         >
                             <CartesianGrid
                                 strokeDasharray='3 3'
-                                stroke='#333'
+                                stroke={CHART_GRID_STROKE}
                             />
                             <XAxis
                                 type='number'
-                                stroke='#6a6a6a'
+                                stroke={DEFAULT_CHART_STROKE}
                                 tick={{ fontSize: 11 }}
                                 allowDecimals={false}
                             />
                             <YAxis
                                 type='category'
                                 dataKey='genre'
-                                stroke='#6a6a6a'
+                                stroke={DEFAULT_CHART_STROKE}
                                 tick={{ fontSize: 11 }}
                                 width={100}
                             />
-                            <Tooltip
-                                contentStyle={{
-                                    backgroundColor: '#181818',
-                                    border: '1px solid #333',
-                                    borderRadius: '8px',
-                                    color: '#fff',
-                                }}
-                            />
+                            <Tooltip contentStyle={TOOLTIP_CONTENT_STYLE} />
                             <Bar
                                 dataKey='count'
                                 radius={[0, 4, 4, 0]}
@@ -199,11 +191,11 @@ const AdminStatsPage: React.FC = () => {
                         <BarChart data={stats.topArtistsByPlays}>
                             <CartesianGrid
                                 strokeDasharray='3 3'
-                                stroke='#333'
+                                stroke={CHART_GRID_STROKE}
                             />
                             <XAxis
                                 dataKey='name'
-                                stroke='#6a6a6a'
+                                stroke={DEFAULT_CHART_STROKE}
                                 tick={{ fontSize: 10 }}
                                 interval={0}
                                 angle={-30}
@@ -211,22 +203,17 @@ const AdminStatsPage: React.FC = () => {
                                 height={60}
                             />
                             <YAxis
-                                stroke='#6a6a6a'
+                                stroke={DEFAULT_CHART_STROKE}
                                 tick={{ fontSize: 11 }}
                                 allowDecimals={false}
                             />
                             <Tooltip
                                 formatter={(value: unknown) => [`${value} прослушиваний`, '']}
-                                contentStyle={{
-                                    backgroundColor: '#181818',
-                                    border: '1px solid #333',
-                                    borderRadius: '8px',
-                                    color: '#fff',
-                                }}
+                                contentStyle={TOOLTIP_CONTENT_STYLE}
                             />
                             <Bar
                                 dataKey='plays'
-                                fill='#1db954'
+                                fill={PRIMARY_COLOR}
                                 radius={[4, 4, 0, 0]}
                             />
                         </BarChart>
@@ -261,14 +248,7 @@ const AdminStatsPage: React.FC = () => {
                                     )
                                 )}
                             </Pie>
-                            <Tooltip
-                                contentStyle={{
-                                    backgroundColor: '#181818',
-                                    border: '1px solid #333',
-                                    borderRadius: '8px',
-                                    color: '#fff',
-                                }}
-                            />
+                            <Tooltip contentStyle={TOOLTIP_CONTENT_STYLE} />
                         </PieChart>
                     </ResponsiveContainer>
                 </div>

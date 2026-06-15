@@ -11,9 +11,11 @@ import {
   HttpStatus,
   ParseUUIDPipe,
 } from '@nestjs/common';
+import type { User } from '@prisma/client';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AdminService } from './admin.service';
 import {
   AdminUsersQueryDto,
@@ -21,6 +23,8 @@ import {
   AdminLogsQueryDto,
   BanUserDto,
   DeleteTrackDto,
+  AddAdminDto,
+  ConfirmAdminDto,
 } from './dto/admin-query.dto';
 
 @Controller('admin')
@@ -91,7 +95,7 @@ export class AdminController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: DeleteTrackDto,
   ) {
-    await this.adminService.deleteTrack(id);
+    await this.adminService.deleteTrack(id, dto.reason);
     return { message: 'Трек успешно удалён', reason: dto.reason };
   }
 
@@ -115,5 +119,38 @@ export class AdminController {
   @Get('logs')
   async getLogs(@Query() query: AdminLogsQueryDto) {
     return this.adminService.getLogs(query);
+  }
+
+  /**
+   * Получить список администраторов
+   */
+  @Get('admins')
+  async getAdmins() {
+    return this.adminService.getAdmins();
+  }
+
+  /**
+   * Подготовить пользователя для добавления администратором
+   */
+  @Post('admins/add')
+  @HttpCode(HttpStatus.OK)
+  async addAdmin(@Body() dto: AddAdminDto) {
+    return this.adminService.prepareAdminAddition(dto.userId);
+  }
+
+  /**
+   * Подтвердить добавление администратора после транзакции
+   */
+  @Post('admins/confirm')
+  @HttpCode(HttpStatus.OK)
+  async confirmAdmin(
+    @CurrentUser() user: User,
+    @Body() dto: ConfirmAdminDto,
+  ) {
+    return this.adminService.confirmAdminAddition(
+      user.id,
+      dto.walletAddress,
+      dto.txSignature,
+    );
   }
 }

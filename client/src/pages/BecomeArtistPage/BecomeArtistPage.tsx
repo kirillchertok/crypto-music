@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useCallback, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { FiCheck, FiUpload, FiX } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 
@@ -23,6 +25,8 @@ const BecomeArtistPage: React.FC = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
 
     const toggleGenre = useCallback((genre: string) => {
         setSelectedGenres(prev => {
@@ -50,23 +54,24 @@ const BecomeArtistPage: React.FC = () => {
             setError(null);
 
             if (!artistName.trim()) {
-                setError('Введите творческий псевдоним');
+                toast.showToast('error', 'Введите творческий псевдоним');
                 return;
             }
             if (!bio.trim()) {
-                setError('Введите биографию');
+                toast.showToast('error', 'Введите биографию');
                 return;
             }
             if (selectedGenres.length === 0) {
-                setError('Выберите хотя бы один жанр');
+                toast.showToast('error', 'Выберите хотя бы один жанр');
                 return;
             }
             if (!avatarFile) {
-                setError('Загрузите аватар');
+                toast.showToast('error', 'Загрузите аватар');
                 return;
             }
 
             setIsSubmitting(true);
+            loader.show();
             try {
                 const formData = new FormData();
                 formData.append('artistName', artistName);
@@ -75,16 +80,20 @@ const BecomeArtistPage: React.FC = () => {
                 formData.append('avatar', avatarFile);
 
                 const result = await usersApi.becomeArtist(formData);
-                setSuccess(result.message);
+                toast.showToast('success', result.message);
 
                 // Обновляем состояние пользователя
                 dispatch(updateUser({ isArtist: true, avatarPath: result.artistProfile?.userId }));
 
                 setTimeout(() => navigate('/profile'), 2000);
             } catch (err: any) {
-                setError(err.response?.data?.message || 'Не удалось стать исполнителем');
+                toast.showToast(
+                    'error',
+                    err.response?.data?.message || 'Не удалось стать исполнителем'
+                );
             } finally {
                 setIsSubmitting(false);
+                loader.hide();
             }
         },
         [artistName, bio, selectedGenres, avatarFile, dispatch, navigate]
@@ -97,8 +106,7 @@ const BecomeArtistPage: React.FC = () => {
                 Загрузите свою музыку и начните зарабатывать токены за прослушивания!
             </p>
 
-            {error && <div className={styles.error}>{error}</div>}
-            {success && <div className={styles.success}>{success}</div>}
+            {/* Notifications handled by ToastProvider */}
 
             <form
                 onSubmit={handleSubmit}

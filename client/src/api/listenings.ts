@@ -51,6 +51,20 @@ export const listeningsApi = {
   },
 };
 
+export interface UserBalanceResponse {
+  userId: string;
+  totalEarned: number;
+  totalPaid: number;
+  availableBalance: number;
+}
+
+export const userBalanceApi = {
+  getMyBalance: async (): Promise<UserBalanceResponse> => {
+    const { data } = await api.get('/user-balance/my');
+    return data;
+  },
+};
+
 export const artistBalanceApi = {
   getMyBalance: async () => {
     const { data } = await api.get('/artist-balance/my');

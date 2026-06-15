@@ -1,6 +1,9 @@
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
-import { useCallback,useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { buildSubscribeTransaction } from '../../services/contract';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { api } from '../../api/instance';
@@ -16,14 +19,15 @@ interface SubscriptionPrice {
 }
 
 const SubscriptionPage: React.FC = () => {
-    const { connected, publicKey } = useWallet();
+    const { connected, publicKey, signTransaction } = useWallet();
+    const { connection } = useConnection();
     const isAuthenticated = useAppSelector(state => state.auth.isAuthenticated);
     const navigate = useNavigate();
 
     const [price, setPrice] = useState<SubscriptionPrice | null>(null);
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [success, setSuccess] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
 
     useEffect(() => {
         api.get('/subscriptions/price')
@@ -33,33 +37,47 @@ const SubscriptionPage: React.FC = () => {
 
     const handleSubscribe = useCallback(async () => {
         if (!connected || !publicKey) {
-            setError('Подключите кошелёк');
+            toast.showToast('error', 'Подключите кошелёк');
             return;
         }
 
         setIsLoading(true);
-        setError(null);
-        setSuccess(null);
+        loader.show();
 
         try {
-            // Для демо — мок транзакции
-            // В реальности здесь вызов смарт-контракта
-            const mockSignature = 'mock_signature_' + Date.now();
+            // Build/sign/send to blockchain is disabled — skip on-chain transaction
+            // const transaction = await buildSubscribeTransaction(
+            //     connection,
+            //     {
+            //         publicKey,
+            //         signTransaction: signTransaction as never,
+            //     },
+            //     1
+            // );
+
+            // const signedTransaction = await signTransaction!(transaction);
+            // const signatureBytes = signedTransaction.signatures[0]?.signature;
+            // const mockSignature = signatureBytes
+            //     ? btoa(String.fromCharCode(...signatureBytes))
+            //     : `mock_signature_${Date.now()}`;
+
+            const mockSignature = `mock_subscription_${Date.now()}`;
 
             await api.post('/subscriptions/verify', {
                 signature: mockSignature,
                 walletAddress: publicKey.toBase58(),
             });
 
-            setSuccess('Подписка успешно оформлена!');
+            toast.showToast('success', 'Подписка успешно оформлена!');
             setTimeout(() => navigate(ROUTES.HOME), 2000);
         } catch (err) {
             console.error('Ошибка оплаты:', err);
-            setError('Не удалось оформить подписку');
+            toast.showToast('error', 'Не удалось оформить подписку');
         } finally {
             setIsLoading(false);
+            loader.hide();
         }
-    }, [connected, publicKey, navigate]);
+    }, [connected, publicKey, navigate, connection, signTransaction, toast, loader]);
 
     if (!isAuthenticated) {
         return (
@@ -133,8 +151,7 @@ const SubscriptionPage: React.FC = () => {
 
                 {!connected && <p className={styles.hint}>Подключите Phantom Wallet для оплаты</p>}
 
-                {error && <div className={styles.error}>{error}</div>}
-                {success && <div className={styles.success}>{success}</div>}
+                {/* Notifications handled by ToastProvider */}
             </div>
         </div>
     );

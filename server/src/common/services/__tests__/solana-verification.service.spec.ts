@@ -1,7 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { SolanaVerificationService } from '../solana-verification.service';
 import { PrismaService } from '../../../database/prisma.service';
+import { ConfigService } from '@nestjs/config';
 import { BadRequestException } from '@nestjs/common';
+
+import { PublicKey } from '@solana/web3.js';
 
 describe('SolanaVerificationService', () => {
   let service: SolanaVerificationService;
@@ -16,6 +19,16 @@ describe('SolanaVerificationService', () => {
     getTransaction: jest.fn(),
   };
 
+  const mockConfigService = {
+    get: jest.fn((key: string) => {
+      if (key === 'app.solanaRpcUrl') return 'https://api.devnet.solana.com';
+      if (key === 'app.solanaCommitment') return 'confirmed';
+      if (key === 'app.solanaProgramId')
+        return '11111111111111111111111111111111';
+      return '';
+    }),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -23,6 +36,10 @@ describe('SolanaVerificationService', () => {
         {
           provide: PrismaService,
           useValue: mockPrisma,
+        },
+        {
+          provide: ConfigService,
+          useValue: mockConfigService,
         },
       ],
     }).compile();
@@ -66,6 +83,13 @@ describe('SolanaVerificationService', () => {
     it('должен вернуть true для валидной транзакции', async () => {
       mockPrisma.subscription.findFirst.mockResolvedValue(null);
       mockConnection.getTransaction.mockResolvedValue({
+        transaction: {
+          message: {
+            accountKeys: [
+              new PublicKey('11111111111111111111111111111111'),
+            ],
+          },
+        },
         meta: { err: null },
       });
 

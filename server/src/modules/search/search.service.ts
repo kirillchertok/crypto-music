@@ -70,35 +70,37 @@ export class SearchService {
     }
 
     if (type === 'all' || type === 'artists') {
-      result.artists = await this.prisma.artistProfile.findMany({
-        where: {
-          OR: [
-            { artistName: { contains: query, mode: 'insensitive' } },
-            { bio: { contains: query, mode: 'insensitive' } },
-          ],
-        },
-        orderBy: { isVerified: 'desc' },
-        take: searchLimit,
-        select: {
-          id: true,
-          artistName: true,
-          bio: true,
-          isVerified: true,
-          user: {
-            select: {
-              avatarPath: true,
+      result.artists = await this.prisma.artistProfile
+        .findMany({
+          where: {
+            OR: [
+              { artistName: { contains: query, mode: 'insensitive' } },
+              { bio: { contains: query, mode: 'insensitive' } },
+            ],
+          },
+          orderBy: { isVerified: 'desc' },
+          take: searchLimit,
+          select: {
+            id: true,
+            artistName: true,
+            bio: true,
+            isVerified: true,
+            user: {
+              select: {
+                avatarPath: true,
+              },
             },
           },
-        },
-      }).then(artists => 
-        artists.map(artist => ({
-          id: artist.id,
-          artistName: artist.artistName,
-          bio: artist.bio,
-          isVerified: artist.isVerified,
-          avatarPath: artist.user?.avatarPath?.replace(/\\/g, '/') ?? null,
-        }))
-      );
+        })
+        .then((artists) =>
+          artists.map((artist) => ({
+            id: artist.id,
+            artistName: artist.artistName,
+            bio: artist.bio,
+            isVerified: artist.isVerified,
+            avatarPath: artist.user?.avatarPath?.replace(/\\/g, '/') ?? null,
+          })),
+        );
     }
 
     if (type === 'all' || type === 'playlists') {
@@ -120,25 +122,27 @@ export class SearchService {
     }
 
     if (type === 'all' || type === 'albums') {
-      result.albums = await this.prisma.album.findMany({
-        where: {
-          title: {
-            contains: query,
-            mode: 'insensitive',
+      result.albums = await this.prisma.album
+        .findMany({
+          where: {
+            title: {
+              contains: query,
+              mode: 'insensitive',
+            },
           },
-        },
-        include: {
-          artist: { select: { id: true, artistName: true } },
-          _count: { select: { tracks: true } },
-        },
-        orderBy: { releaseDate: 'desc' },
-        take: searchLimit,
-      }).then(albums =>
-        albums.map(a => ({
-          ...a,
-          coverPath: a.coverPath?.replace(/\\/g, '/') ?? null,
-        }))
-      );
+          include: {
+            artist: { select: { id: true, artistName: true } },
+            _count: { select: { tracks: true } },
+          },
+          orderBy: { releaseDate: 'desc' },
+          take: searchLimit,
+        })
+        .then((albums) =>
+          albums.map((a) => ({
+            ...a,
+            coverPath: a.coverPath?.replace(/\\/g, '/') ?? null,
+          })),
+        );
     }
 
     return result;

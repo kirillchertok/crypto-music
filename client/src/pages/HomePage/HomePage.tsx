@@ -13,11 +13,15 @@ import { useDragScroll } from '../../hooks/useDragScroll';
 import { useAppDispatch } from '../../store/hooks';
 import { play } from '../../store/slices/playerSlice';
 import styles from './HomePage.module.scss';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 
 const HomePage: React.FC = () => {
     const [stats, setStats] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
     const dispatch = useAppDispatch();
     const artistsScroll = useDragScroll();
     const albumsScroll = useDragScroll();
@@ -66,14 +70,17 @@ const HomePage: React.FC = () => {
     const loadStats = useCallback(async () => {
         setIsLoading(true);
         setError(null);
+        loader.show();
         try {
             const data = await statsApi.getHomeStats();
             setStats(data);
         } catch (err) {
             console.error('Error loading stats:', err);
+            toast.showToast('error', 'Не удалось загрузить контент');
             setError('Failed to load content');
         } finally {
             setIsLoading(false);
+            loader.hide();
         }
     }, []);
 

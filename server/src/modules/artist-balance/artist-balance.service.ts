@@ -180,30 +180,32 @@ export class ArtistBalanceService {
       throw new NotFoundException('Профиль артиста не найден');
     }
 
-    return this.prisma.track.findMany({
-      where: {
-        artistId: artistProfile.id,
-      },
-      orderBy: {
-        playsCount: 'desc',
-      },
-      take: limit,
-      select: {
-        id: true,
-        title: true,
-        playsCount: true,
-        duration: true,
-        coverPath: true,
-        filePath: true,
-        createdAt: true,
-      },
-    }).then(tracks =>
-      tracks.map(t => ({
-        ...t,
-        coverPath: t.coverPath?.replace(/\\/g, '/') ?? null,
-        filePath: t.filePath?.replace(/\\/g, '/') ?? null,
-      }))
-    );
+    return this.prisma.track
+      .findMany({
+        where: {
+          artistId: artistProfile.id,
+        },
+        orderBy: {
+          playsCount: 'desc',
+        },
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          playsCount: true,
+          duration: true,
+          coverPath: true,
+          filePath: true,
+          createdAt: true,
+        },
+      })
+      .then((tracks) =>
+        tracks.map((t) => ({
+          ...t,
+          coverPath: t.coverPath?.replace(/\\/g, '/') ?? null,
+          filePath: t.filePath?.replace(/\\/g, '/') ?? null,
+        })),
+      );
   }
 
   /**

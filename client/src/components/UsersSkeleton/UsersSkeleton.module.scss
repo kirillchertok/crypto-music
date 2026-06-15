@@ -1,0 +1,31 @@
+@use '../../styles/variables' as *;
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: transparent;
+  border-radius: 8px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: $color-bg-tertiary;
+}
+
+.info { flex: 1; }
+.line { height: 12px; border-radius: 6px; background: $color-bg-tertiary; }
+.lineTitle { width: 40%; height: 14px; }
+.lineSubtitle { width: 25%; margin-top: 6px; }
+
+.pulse { animation: pulse 1.5s ease-in-out infinite; }
+

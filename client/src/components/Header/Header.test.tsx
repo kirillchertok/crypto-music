@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
- 
+
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
@@ -40,6 +40,10 @@ const mockUser: User = {
     role: 'USER',
     isArtist: false,
     avatarPath: null,
+    firstName: null,
+    lastName: null,
+    location: null,
+    phone: null,
 };
 
 const mockArtistUser: User = {

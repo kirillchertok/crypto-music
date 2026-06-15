@@ -1,17 +1,37 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useEffect, useState } from 'react';
 import { FiSettings } from 'react-icons/fi';
 import { FiPlus } from 'react-icons/fi';
 import { HiOutlineCreditCard } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
 
+import { userBalanceApi, type UserBalanceResponse } from '../../api/listenings';
 import { useAppSelector } from '../../store/hooks';
 import styles from './ProfilePage.module.scss';
 
 const ProfilePage: React.FC = () => {
     const { isAuthenticated, user } = useAppSelector(state => state.auth);
+    const [balance, setBalance] = useState<UserBalanceResponse | null>(null);
 
     // Wallet state from user object
     const walletAddress = (user as any)?.walletAddress || null;
+
+    useEffect(() => {
+        if (!isAuthenticated || !user) {
+            return;
+        }
+
+        const loadBalance = async () => {
+            try {
+                const data = await userBalanceApi.getMyBalance();
+                setBalance(data);
+            } catch {
+                setBalance(null);
+            }
+        };
+
+        void loadBalance();
+    }, [isAuthenticated, user]);
 
     if (!isAuthenticated || !user) {
         return <div className={styles.container}>Пожалуйста, войдите в аккаунт</div>;
@@ -83,6 +103,18 @@ const ProfilePage: React.FC = () => {
                                 <span className={`${styles.value} ${styles.success}`}>Да</span>
                             </div>
                         )}
+                    </div>
+
+                    <div className={styles.section}>
+                        <h3 className={styles.sectionTitle}>Баланс токенов</h3>
+                        <div className={styles.field}>
+                            <span className={styles.label}>Доступно к выплате</span>
+                            <span className={styles.value}>{balance?.availableBalance ?? 0}</span>
+                        </div>
+                        <div className={styles.field}>
+                            <span className={styles.label}>Всего заработано</span>
+                            <span className={styles.value}>{balance?.totalEarned ?? 0}</span>
+                        </div>
                     </div>
 
                     <div className={styles.section}>

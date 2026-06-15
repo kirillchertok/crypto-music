@@ -209,18 +209,18 @@ completeListening:
 Проверяет дубликаты за 24 часа (WHERE completedAt < currentListening.startedAt)
 Если нет дубликатов:
 Инкрементирует playsCount трека
-Обновляет баланс артиста (+1 токен)
+Обновляет баланс пользователя (+1 токен)
 Антифрод:
 
 1 пользователь + 1 трек = 1 прослушивание в 24 часа
 Rate limit: 50 прослушиваний/час (UserRateLimitGuard)
-Балансы артистов
-Таблица ArtistBalance:
+Балансы пользователей
+Таблица UserBalance:
 
 prisma
 
-model ArtistBalance {
-  artistId         String @unique
+model UserBalance {
+  userId           String @unique
   totalEarned      Int @default(0)
   totalPaid        Int @default(0)
   availableBalance Int @default(0)
@@ -230,9 +230,9 @@ model ArtistBalance {
 При каждом завершённом прослушивании:
 TypeScript
 
-await prisma.artistBalance.upsert({
-  where: { artistId },
-  create: { artistId, totalEarned: 1, availableBalance: 1 },
+await prisma.userBalance.upsert({
+  where: { userId },
+  create: { userId, totalEarned: 1, availableBalance: 1 },
   update: {
     totalEarned: { increment: 1 },
     availableBalance: { increment: 1 }
@@ -240,13 +240,13 @@ await prisma.artistBalance.upsert({
 });
 Выплаты:
 
-Админ получает список артистов с availableBalance >= 100
-Выбирает артистов → вызывает смарт-контракт
+Админ получает список пользователей с availableBalance >= 100
+Выбирает пользователей → вызывает смарт-контракт
 После успешной транзакции:
 TypeScript
 
-await prisma.artistBalance.update({
-  where: { artistId },
+await prisma.userBalance.update({
+  where: { userId },
   data: {
     totalPaid: { increment: amount },
     availableBalance: { decrement: amount }
@@ -327,15 +327,15 @@ INSERT в AdminWallet
 
 prisma
 
-model ArtistBalance {
+model UserBalance {
   id               String @id @default(uuid())
-  artistId         String @unique
+  userId           String @unique
   totalEarned      Int @default(0)
   totalPaid        Int @default(0)
   availableBalance Int @default(0)
   updatedAt        DateTime @updatedAt
 
-  artist ArtistProfile @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([availableBalance])
 }
@@ -378,7 +378,7 @@ model Listening {
   @@index([status, lastHeartbeatAt])
 }
 Триггеры
-Добавить триггер на ArtistBalance
+Добавить триггер на UserBalance
 Добавить триггер на SystemSettings
 7. ТЕСТИРОВАНИЕ
 Приоритеты
@@ -683,12 +683,12 @@ Heartbeat на несуществующий listeningId → ошибка
 
 E2E: воспроизведение трека → 3 heartbeat → статус COMPLETED
 E2E: пауза → heartbeat останавливается
-ФАЗА 11 — БАЛАНСЫ АРТИСТОВ (SERVER)
+ФАЗА 11 — БАЛАНСЫ СЛУШАТЕЛЕЙ (SERVER)
 Шаги:
-85. Модуль artist-balance
+85. Модуль user-balance
 86. Метод incrementBalance (при завершённом прослушивании)
-87. Endpoint GET /artist-balance/my (для артиста)
-88. Endpoint GET /admin/artist-balances (для админа, фильтр >= 100)
+87. Endpoint GET /user-balance/my (для пользователя)
+88. Endpoint GET /admin/user-balances (для админа, фильтр >= 100)
 89. При completeListening → вызов incrementBalance
 
 Тесты:
@@ -892,23 +892,23 @@ E2E: бан пользователя через админку
 ФАЗА 25 — ВЫПЛАТЫ: ИНТЕГРАЦИЯ (SERVER)
 Шаги:
 172. Модуль payouts
-173. Endpoint GET /admin/payouts/eligible → список артистов с балансом >= 100
-174. Endpoint POST /admin/payouts/initiate { artistIds[] }
+173. Endpoint GET /admin/payouts/eligible → список пользователей с балансом >= 100
+174. Endpoint POST /admin/payouts/initiate { userIds[] }
 175. Возврат данных для смарт-контракта (recipients, amounts)
 176. Endpoint POST /admin/payouts/confirm { txSignature }
 177. Верификация транзакции
 178. Создание записей в Payout
-179. Обновление ArtistBalance (decrement availableBalance)
+179. Обновление UserBalance (decrement availableBalance)
 180. Логирование в AuditLog
 
 Тесты:
 
-Получение списка eligible артистов
+Получение списка eligible пользователей
 Подтверждение выплаты → балансы обновлены
 ФАЗА 26 — ВЫПЛАТЫ: UI (CLIENT)
 Шаги:
 181. Страница /admin/payouts
-182. Список артистов с балансом >= 100
+182. Список пользователей с балансом >= 100
 183. Чекбоксы для выбора
 184. Кнопка "Выплатить выбранным" / "Выплатить всем"
 185. При клике:
@@ -1030,7 +1030,7 @@ px для размеров блоков (кроме padding/margin/border)
  Email отправляются (ban, track deletion)
  Heartbeat корректно засчитывает прослушивания
  Антифрод работает (24 часа, rate limit)
- Балансы артистов обновляются
+ Балансы пользователей обновляются
  Выплаты работают через Phantom Wallet
  Администраторы могут добавлять новых админов
  Подписка проверяется при входе

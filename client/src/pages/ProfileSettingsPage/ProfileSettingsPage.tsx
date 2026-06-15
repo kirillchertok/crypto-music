@@ -1,12 +1,13 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useCallback, useEffect, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { FiArrowLeft } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
-import { useAppSelector, useAppDispatch } from '../../store/hooks';
-import { updateUser } from '../../store/slices/authSlice';
 import { usersApi } from '../../api/users';
 import { Button, Input } from '../../components/ui';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { updateUser } from '../../store/slices/authSlice';
 import styles from './ProfileSettingsPage.module.scss';
 
 const ProfileSettingsPage: React.FC = () => {
@@ -23,6 +24,8 @@ const ProfileSettingsPage: React.FC = () => {
     const [isSaving, setIsSaving] = useState(false);
     const [successMsg, setSuccessMsg] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
 
     // Загружаем данные пользователя из Redux при монтировании
     useEffect(() => {
@@ -39,6 +42,7 @@ const ProfileSettingsPage: React.FC = () => {
         setIsSaving(true);
         setError(null);
         setSuccessMsg(null);
+        loader.show();
         try {
             const response = await usersApi.updateProfile({
                 username,
@@ -50,12 +54,13 @@ const ProfileSettingsPage: React.FC = () => {
 
             // Обновляем данные пользователя в Redux
             dispatch(updateUser(response.user));
-            setSuccessMsg('Данные успешно сохранены');
+            toast.showToast('success', 'Данные успешно сохранены');
         } catch (err) {
             console.error('Error saving profile:', err);
-            setError('Не удалось сохранить данные');
+            toast.showToast('error', 'Не удалось сохранить данные');
         } finally {
             setIsSaving(false);
+            loader.hide();
         }
     }, [username, phone, firstName, lastName, location, dispatch]);
 
@@ -72,8 +77,7 @@ const ProfileSettingsPage: React.FC = () => {
                 <h1 className={styles.title}>Настройки профиля</h1>
             </header>
 
-            {error && <div className={styles.errorBanner}>{error}</div>}
-            {successMsg && <div className={styles.successBanner}>{successMsg}</div>}
+            {/* Notifications handled by ToastProvider */}
 
             <div className={styles.card}>
                 <section className={styles.section}>

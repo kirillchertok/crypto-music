@@ -27,4 +27,19 @@ export const appConfig = registerAs('app', () => ({
   port: parseInt(process.env.PORT || '5000', 10),
   clientUrl: process.env.CLIENT_URL || 'http://localhost:3000',
   nodeEnv: process.env.NODE_ENV || 'development',
+  solanaMode: process.env.SOLANA_MODE || 'devnet',
+  solanaRpcUrl:
+    process.env.SOLANA_RPC_URL ||
+    (process.env.SOLANA_MODE === 'localnet'
+      ? 'http://127.0.0.1:8899'
+      : 'https://api.devnet.solana.com'),
+  solanaWsUrl: process.env.SOLANA_WS_URL || '',
+  solanaCommitment: process.env.SOLANA_COMMITMENT || 'confirmed',
+  solanaProgramId: process.env.SOLANA_PROGRAM_ID || '',
+  solanaPaymentMint: process.env.SOLANA_PAYMENT_MINT || '',
+  solanaTreasuryWallet: process.env.SOLANA_TREASURY_WALLET || '',
+  solanaFeeWallet: process.env.SOLANA_FEE_WALLET || '',
+  solanaAdminWallet: process.env.SOLANA_ADMIN_WALLET || '',
+  // When true, skip on-chain interactions and allow mock signatures for testing
+  disableOnchain: process.env.DISABLE_ONCHAIN === 'true' || false,
 }));

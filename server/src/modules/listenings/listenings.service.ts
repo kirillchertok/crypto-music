@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { ListeningStatus } from '@prisma/client';
+import { UserBalanceService } from '../user-balance/user-balance.service';
 
 const HEARTBEAT_THRESHOLD = 3; // 3 heartbeat = ~30 сек
 const HEARTBEAT_TIMEOUT_MS = 2 * 60 * 1000; // 2 минуты без heartbeat = зависшая сессия
@@ -14,7 +15,10 @@ const HEARTBEAT_TIMEOUT_MS = 2 * 60 * 1000; // 2 минуты без heartbeat =
 export class ListeningsService {
   private readonly logger = new Logger(ListeningsService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly userBalanceService: UserBalanceService,
+  ) {}
 
   /**
    * Начать прослушивание
@@ -36,26 +40,24 @@ export class ListeningsService {
 
     // Проверяем дубликаты за 24 часа (исключая текущую сессию)
     // TODO: для продакшена — раскомментировать проверку
-    /*
-    const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    // const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-    const existing = await this.prisma.listening.findFirst({
-      where: {
-        userId,
-        trackId,
-        status: ListeningStatus.COMPLETED,
-        completedAt: {
-          gte: twentyFourHoursAgo,
-        },
-      },
-    });
+    // const existing = await this.prisma.listening.findFirst({
+    //   where: {
+    //     userId,
+    //     trackId,
+    //     status: ListeningStatus.COMPLETED,
+    //     completedAt: {
+    //       gte: twentyFourHoursAgo,
+    //     },
+    //   },
+    // });
 
-    if (existing) {
-      throw new ForbiddenException(
-        'Вы уже прослушивали этот трек в последние 24 часа',
-      );
-    }
-    */
+    // if (existing) {
+    //   throw new ForbiddenException(
+    //     'Вы уже прослушивали этот трек в последние 24 часа',
+    //   );
+    // }
 
     // Очищаем зависшие сессии текущего пользователя
     await this.cleanupStaleSessions(userId);
@@ -209,29 +211,11 @@ export class ListeningsService {
       },
     });
 
-    // Находим артиста и обновляем баланс
-    const track = await this.prisma.track.findUnique({
-      where: { id: listening.trackId },
-      select: { artistId: true },
-    });
+    await this.userBalanceService.incrementBalance(listening.userId, 1);
 
-    if (track) {
-      await this.prisma.artistBalance.upsert({
-        where: { artistId: track.artistId },
-        create: {
-          artistId: track.artistId,
-          totalEarned: 1,
-          availableBalance: 1,
-        },
-        update: {
-          totalEarned: { increment: 1 },
-          availableBalance: { increment: 1 },
-        },
-      });
-
-      this.logger.log(`Баланс артиста ${track.artistId} обновлён (+1 токен)`);
-    }
-
+    this.logger.log(
+      `Баланс пользователя ${listening.userId} обновлён (+1 токен)`,
+    );
     this.logger.log(`Прослушивание засчитано: ${listening.id}`);
   }
 

@@ -1,4 +1,6 @@
 import { useCallback, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { FiX } from 'react-icons/fi';
 
 import { tracksApi } from '../../api/tracks';
@@ -25,7 +27,8 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({ track, onClose, onSucce
         track.coverPath ? `/uploads/${track.coverPath}` : null
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
 
     const handleCoverChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -47,12 +50,13 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({ track, onClose, onSucce
     const handleSubmit = useCallback(
         async (e: React.FormEvent) => {
             e.preventDefault();
-            setError(null);
+            // clear previous errors
             if (!title.trim()) {
-                setError('Введите название трека');
+                toast.showToast('error', 'Введите название трека');
                 return;
             }
             setIsSubmitting(true);
+            loader.show();
             try {
                 const formData = new FormData();
                 formData.append('title', title);
@@ -62,9 +66,10 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({ track, onClose, onSucce
                 await tracksApi.update(track.id, formData);
                 onSuccess();
             } catch {
-                setError('Не удалось обновить трек');
+                toast.showToast('error', 'Не удалось обновить трек');
             } finally {
                 setIsSubmitting(false);
+                loader.hide();
             }
         },
         [title, genre, coverFile, trackFile, track.id, onSuccess]
@@ -90,7 +95,7 @@ const EditTrackModal: React.FC<EditTrackModalProps> = ({ track, onClose, onSucce
                     </button>
                 </div>
 
-                {error && <div className={styles.error}>{error}</div>}
+                {/* Inline errors moved to Toasts */}
 
                 <form
                     onSubmit={handleSubmit}

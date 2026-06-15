@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { Link } from 'react-router-dom';
 
 import { adminApi } from '../../api/admin';
 import TracksSkeleton from '../../components/TracksSkeleton/TracksSkeleton';
+import UsersSkeleton from '../../components/UsersSkeleton/UsersSkeleton';
+import ArtistsSkeleton from '../../components/ArtistsSkeleton/ArtistsSkeleton';
 import { Button } from '../../components/ui';
 import DatePicker from '../../components/ui/DatePicker/DatePicker';
 import { ROUTES } from '../../constants/routes';
@@ -14,7 +18,8 @@ type AdminTab = 'users' | 'artists' | 'tracks' | 'logs' | 'stats';
 const AdminPage: React.FC = () => {
     const [activeTab, setActiveTab] = useState<AdminTab>('users');
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
 
     const [users, setUsers] = useState<
         typeof adminApi.getUsers extends (...args: never[]) => Promise<infer R>
@@ -73,8 +78,7 @@ const AdminPage: React.FC = () => {
             return;
         }
         setIsLoading(true);
-        setError(null);
-        setSuccessMsg(null);
+        loader.show();
         try {
             switch (activeTab) {
                 case 'users': {
@@ -121,9 +125,10 @@ const AdminPage: React.FC = () => {
             }
         } catch (err) {
             console.error('Ошибка загрузки данных админки:', err);
-            setError('Не удалось загрузить данные');
+            toast.showToast('error', 'Не удалось загрузить данные');
         } finally {
             setIsLoading(false);
+            loader.hide();
         }
     }, [activeTab, filters, page, logEntity, logAction, logDateFrom, logDateTo]);
 
@@ -135,53 +140,53 @@ const AdminPage: React.FC = () => {
         if (!banUserId) return;
         try {
             await adminApi.banUser(banUserId, banReason || undefined);
-            setSuccessMsg('Пользователь заблокирован');
+            toast.showToast('success', 'Пользователь заблокирован');
             setShowBanModal(false);
             setBanReason('');
             loadData();
         } catch (err) {
             console.error('Ошибка бана:', err);
-            setError('Не удалось заблокировать пользователя');
+            toast.showToast('error', 'Не удалось заблокировать пользователя');
         }
-    }, [banUserId, banReason, loadData]);
+    }, [banUserId, banReason, loadData, toast]);
 
     const handleUnbanUser = useCallback(
         async (userId: string) => {
             try {
                 await adminApi.unbanUser(userId);
-                setSuccessMsg('Пользователь разблокирован');
+                toast.showToast('success', 'Пользователь разблокирован');
                 loadData();
             } catch (err) {
                 console.error('Ошибка разбана:', err);
-                setError('Не удалось разблокировать пользователя');
+                toast.showToast('error', 'Не удалось разблокировать пользователя');
             }
         },
-        [loadData]
+        [loadData, toast]
     );
 
     const handleDeleteTrack = useCallback(async () => {
         if (!deleteTrackId) return;
         try {
             await adminApi.deleteTrack(deleteTrackId, deleteReason || undefined);
-            setSuccessMsg('Трек удалён');
+            toast.showToast('success', 'Трек удалён');
             setShowDeleteModal(false);
             setDeleteReason('');
             loadData();
         } catch (err) {
             console.error('Ошибка удаления трека:', err);
-            setError('Не удалось удалить трек');
+            toast.showToast('error', 'Не удалось удалить трек');
         }
-    }, [deleteTrackId, deleteReason, loadData]);
+    }, [deleteTrackId, deleteReason, loadData, toast]);
 
     const handleCleanupOrphaned = useCallback(async () => {
         try {
             const result = await adminApi.cleanupOrphaned();
-            setSuccessMsg(`Удалено ${result.count} orphaned файлов`);
+            toast.showToast('success', `Удалено ${result.count} orphaned файлов`);
         } catch (err) {
             console.error('Ошибка очистки:', err);
-            setError('Не удалось очистить orphaned файлы');
+            toast.showToast('error', 'Не удалось очистить orphaned файлы');
         }
-    }, []);
+    }, [toast]);
 
     const tabs: { key: AdminTab; label: string }[] = [
         { key: 'users', label: 'Пользователи' },
@@ -202,40 +207,30 @@ const AdminPage: React.FC = () => {
 
             <div className={styles.headerRow}>
                 <h1 className={styles.title}>Админ-панель</h1>
-                <Button
-                    variant='secondary'
-                    size='sm'
-                    onClick={handleCleanupOrphaned}
-                >
-                    Очистить файлы
-                </Button>
+                <div className={styles.headerActions}>
+                    <Link
+                        to={ROUTES.ADMIN_ADMINS}
+                        className={styles.linkButton}
+                    >
+                        Управление администраторами
+                    </Link>
+                    <Link
+                        to={ROUTES.ADMIN_PAYOUTS}
+                        className={styles.linkButton}
+                    >
+                        Выплаты пользователям
+                    </Link>
+                    <Button
+                        variant='secondary'
+                        size='sm'
+                        onClick={handleCleanupOrphaned}
+                    >
+                        Очистить файлы
+                    </Button>
+                </div>
             </div>
 
-            {/* Уведомления */}
-            {error && (
-                <div className={styles.errorBanner}>
-                    <span>{error}</span>
-                    <button
-                        type='button'
-                        className={styles.closeBtn}
-                        onClick={() => setError(null)}
-                    >
-                        ✕
-                    </button>
-                </div>
-            )}
-            {successMsg && (
-                <div className={styles.successBanner}>
-                    <span>{successMsg}</span>
-                    <button
-                        type='button'
-                        className={styles.closeBtn}
-                        onClick={() => setSuccessMsg(null)}
-                    >
-                        ✕
-                    </button>
-                </div>
-            )}
+            {/* Notifications handled by ToastProvider */}
 
             {/* Вкладки */}
             <div className={styles.tabs}>
@@ -249,8 +244,6 @@ const AdminPage: React.FC = () => {
                             setFilters({});
                             setPage(1);
                             setPagination(null);
-                            setError(null);
-                            setSuccessMsg(null);
                         }}
                     >
                         {tab.label}
@@ -308,7 +301,13 @@ const AdminPage: React.FC = () => {
 
             {/* Контент */}
             {isLoading ? (
-                <TracksSkeleton count={5} />
+                activeTab === 'users' ? (
+                    <UsersSkeleton count={8} />
+                ) : activeTab === 'artists' ? (
+                    <ArtistsSkeleton count={6} />
+                ) : (
+                    <TracksSkeleton count={5} />
+                )
             ) : (
                 <div className={styles.content}>
                     {/* Пользователи */}

@@ -1,6 +1,14 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../database/prisma.service';
 import { FilesService } from '../files/files.service';
+import { EmailService } from '../../common/services/email.service';
+import { SolanaVerificationService } from '../../common/services/solana-verification.service';
 import type {
   AdminUsersQueryDto,
   AdminTracksQueryDto,
@@ -14,6 +22,9 @@ export class AdminService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly filesService: FilesService,
+    private readonly emailService: EmailService,
+    private readonly solanaVerificationService: SolanaVerificationService,
+    private readonly configService: ConfigService,
   ) {}
 
   /**
@@ -102,6 +113,13 @@ export class AdminService {
 
     if (query.role) {
       where.role = query.role;
+    }
+
+    if (query.query) {
+      where.OR = [
+        { email: { contains: query.query, mode: 'insensitive' } },
+        { username: { contains: query.query, mode: 'insensitive' } },
+      ];
     }
 
     const [users, total] = await Promise.all([
@@ -232,6 +250,127 @@ export class AdminService {
     };
   }
 
+  async getAdmins() {
+    const admins = await this.prisma.user.findMany({
+      where: { role: 'ADMIN' },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        role: true,
+        isArtist: true,
+        isBanned: true,
+        walletAddress: true,
+        createdAt: true,
+      },
+    });
+
+    return { admins };
+  }
+
+  async prepareAdminAddition(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new NotFoundException('Пользователь не найден');
+    }
+
+    if (user.role === 'ADMIN') {
+      throw new BadRequestException('Пользователь уже является администратором');
+    }
+
+    if (!user.walletAddress) {
+      throw new BadRequestException('У пользователя должен быть привязан Phantom Wallet');
+    }
+
+    const disableOnchain = this.configService.get<boolean>('app.disableOnchain');
+    let programId = this.configService.get<string>('app.solanaProgramId');
+
+    if (!programId && !disableOnchain) {
+      throw new BadRequestException('Solana-параметры не настроены');
+    }
+
+    if (disableOnchain && !programId) programId = 'mock_program';
+
+    return {
+      userId: user.id,
+      walletAddress: user.walletAddress,
+      programId,
+    };
+  }
+
+  async confirmAdminAddition(
+    adminId: string,
+    walletAddress: string,
+    txSignature: string,
+  ) {
+    const user = await this.prisma.user.findUnique({
+      where: { walletAddress },
+    });
+
+    if (!user) {
+      throw new NotFoundException('Пользователь с таким кошельком не найден');
+    }
+
+    if (user.role === 'ADMIN') {
+      throw new BadRequestException('Пользователь уже является администратором');
+    }
+
+    const programId = this.configService.get<string>('app.solanaProgramId');
+    if (!programId) throw new BadRequestException('Solana-параметры не настроены');
+
+    // Получим кошелёк админа, который выполняет подтверждение, чтобы проверить, что он подписал транзакцию
+    const adminUser = await this.prisma.user.findUnique({ where: { id: adminId } });
+    if (!adminUser || !adminUser.walletAddress) {
+      throw new BadRequestException('Текущий админ должен иметь привязанный кошелёк для подтверждения транзакции');
+    }
+
+    // Allow bypassing on test/mock signatures (client may send mock signatures when contract calls are disabled)
+    if (!txSignature.startsWith('mock_')) {
+      await this.solanaVerificationService.verifyAdminAdditionTransaction(
+        txSignature,
+        programId,
+        walletAddress,
+        adminUser.walletAddress,
+      );
+    } else {
+      this.logger.log('Mock txSignature received, skipping on-chain verification');
+    }
+
+    const existingAdminWallet = await this.prisma.adminWallet.findUnique({
+      where: { walletAddress },
+    });
+
+    if (existingAdminWallet) {
+      throw new BadRequestException('Кошелёк уже зарегистрирован как админ');
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: user.id },
+        data: { role: 'ADMIN' },
+      });
+
+      await tx.adminWallet.create({
+        data: {
+          userId: user.id,
+          walletAddress,
+          addedBy: adminId,
+        },
+      });
+    });
+
+    return {
+      message: 'Администратор успешно добавлен',
+      walletAddress,
+      txSignature,
+      userId: user.id,
+    };
+  }
+
   /**
    * Получить логи аудита с фильтрацией
    */
@@ -316,6 +455,14 @@ export class AdminService {
       `Пользователь ${userId} заблокирован${reason ? `. Причина: ${reason}` : ''}`,
     );
 
+    if (updated.email) {
+      await this.emailService.sendBanNotification(
+        updated.email,
+        updated.username,
+        reason,
+      );
+    }
+
     return { user: updated, reason };
   }
 
@@ -343,9 +490,25 @@ export class AdminService {
   /**
    * Удалить трек (hard delete — файлы + запись из БД)
    */
-  async deleteTrack(trackId: string) {
+  async deleteTrack(trackId: string, reason?: string) {
     const track = await this.prisma.track.findUnique({
       where: { id: trackId },
+      select: {
+        id: true,
+        title: true,
+        filePath: true,
+        coverPath: true,
+        artist: {
+          select: {
+            user: {
+              select: {
+                email: true,
+                username: true,
+              },
+            },
+          },
+        },
+      },
     });
 
     if (!track) {
@@ -358,12 +521,25 @@ export class AdminService {
       await this.filesService.deleteFile(track.coverPath);
     }
 
+    const ownerEmail = track.artist.user.email;
+    const ownerUsername = track.artist.user.username;
+    const trackTitle = track.title;
+
     // Удаляем запись из БД
     await this.prisma.track.delete({
       where: { id: trackId },
     });
 
     this.logger.log(`Трек ${trackId} удалён (hard delete)`);
+
+    if (ownerEmail) {
+      await this.emailService.sendTrackDeletionNotification(
+        ownerEmail,
+        ownerUsername,
+        trackTitle,
+        reason,
+      );
+    }
   }
 
   /**

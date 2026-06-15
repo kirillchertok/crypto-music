@@ -3,6 +3,7 @@ import { AdminService } from '../admin.service';
 import { PrismaService } from '../../../database/prisma.service';
 import { FilesService } from '../../files/files.service';
 import { NotFoundException } from '@nestjs/common';
+import { EmailService } from '../../../common/services/email.service';
 
 describe('AdminService', () => {
   let service: AdminService;
@@ -39,12 +40,18 @@ describe('AdminService', () => {
     cleanupOrphaned: jest.fn().mockResolvedValue({ deleted: 5 }),
   };
 
+  const mockEmailService = {
+    sendBanNotification: jest.fn().mockResolvedValue(undefined),
+    sendTrackDeletionNotification: jest.fn().mockResolvedValue(undefined),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AdminService,
         { provide: PrismaService, useValue: mockPrisma },
         { provide: FilesService, useValue: mockFilesService },
+        { provide: EmailService, useValue: mockEmailService },
       ],
     }).compile();
 
@@ -310,6 +317,11 @@ describe('AdminService', () => {
         },
         select: expect.any(Object),
       });
+      expect(mockEmailService.sendBanNotification).toHaveBeenCalledWith(
+        'user@test.ru',
+        'testuser',
+        'Violation',
+      );
     });
 
     it('должен забанить пользователя без причины', async () => {
@@ -392,8 +404,15 @@ describe('AdminService', () => {
   describe('deleteTrack', () => {
     const mockTrack = {
       id: 'track-1',
+      title: 'Track 1',
       filePath: 'tracks/test.mp3',
       coverPath: 'covers/test.jpg',
+      artist: {
+        user: {
+          email: 'artist@test.ru',
+          username: 'artist1',
+        },
+      },
     };
 
     it('должен удалить трек', async () => {
@@ -410,6 +429,12 @@ describe('AdminService', () => {
       expect(mockPrisma.track.delete).toHaveBeenCalledWith({
         where: { id: 'track-1' },
       });
+      expect(mockEmailService.sendTrackDeletionNotification).toHaveBeenCalledWith(
+        'artist@test.ru',
+        'artist1',
+        'Track 1',
+        undefined,
+      );
     });
 
     it('должен выбросить ошибку если трек не найден', async () => {

@@ -28,6 +28,9 @@ describe('TracksService', () => {
     artistProfile: {
       create: jest.fn(),
     },
+    genre: {
+      findMany: jest.fn(),
+    },
   };
 
   const mockFilesService = {
@@ -83,7 +86,7 @@ describe('TracksService', () => {
     const createTrackDto = {
       title: 'New Track',
       albumId: undefined as string | undefined,
-      genreIds: [] as string[],
+      genres: [] as string[],
       coArtistIds: [] as string[],
     };
 
@@ -191,13 +194,36 @@ describe('TracksService', () => {
         artistId: 'artist-1',
       });
 
+      // Mock для genre.findMany - возвращает жанры по названиям
+      mockPrisma.genre.findMany.mockResolvedValue([
+        { id: 'genre-1', name: 'Rock' },
+      ]);
+
+      // Mock для getTrackGenres и getTrackCoArtists (вызываются в конце)
+      mockGenresService.getTrackGenres.mockResolvedValue([
+        { id: 'genre-1', name: 'Rock' },
+      ]);
+      mockGenresService.getTrackCoArtists.mockResolvedValue([
+        { id: 'co-1', artistName: 'Co Artist' },
+      ]);
+
       await service.createTrack(
         'user-1',
-        { ...createTrackDto, genreIds: ['genre-1'], coArtistIds: ['co-1'] },
+        { ...createTrackDto, genres: ['Rock'], coArtistIds: ['co-1'] },
         mockTrackFile,
         mockCoverFile,
       );
 
+      // Проверяем что genre.findMany был вызван
+      expect(mockPrisma.genre.findMany).toHaveBeenCalledWith({
+        where: {
+          name: {
+            in: ['Rock'],
+          },
+        },
+      });
+
+      // Проверяем что setTrackGenres был вызван с ID жанров
       expect(mockGenresService.setTrackGenres).toHaveBeenCalledWith('track-1', [
         'genre-1',
       ]);

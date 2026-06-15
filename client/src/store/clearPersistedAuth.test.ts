@@ -19,7 +19,14 @@ describe('clearPersistedAuth', () => {
     expect(mockStorageSetItem).toHaveBeenCalledTimes(1);
     const callArg = (mockStorageSetItem as jest.Mock).mock.calls[0][1];
     const parsed = JSON.parse(callArg);
-    expect(parsed.auth).toBeUndefined();
+    const parsedAuth = JSON.parse(parsed.auth);
+
+    expect(parsedAuth).toEqual({
+      user: null,
+      tokens: null,
+      isAuthenticated: false,
+      isLoading: false,
+    });
     expect(parsed.player).toBe('{"volume":0.7}');
   });
 

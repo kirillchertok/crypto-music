@@ -111,41 +111,61 @@ async function main() {
 
   console.log('✅ ArtistProfiles созданы');
 
-  // Балансы артистов
-  await prisma.artistBalance.upsert({
-    where: { artistId: artistProfile1.id },
+  // Балансы пользователей
+  await prisma.userBalance.upsert({
+    where: { userId: admin.id },
     update: {},
     create: {
-      artistId: artistProfile1.id,
-      totalEarned: 245,
-      totalPaid: 100,
-      availableBalance: 145,
+      userId: admin.id,
+      totalEarned: 12,
+      totalPaid: 0,
+      availableBalance: 12,
     },
   });
 
-  await prisma.artistBalance.upsert({
-    where: { artistId: artistProfile2.id },
+  await prisma.userBalance.upsert({
+    where: { userId: artist1.id },
     update: {},
     create: {
-      artistId: artistProfile2.id,
+      userId: artist1.id,
       totalEarned: 89,
       totalPaid: 0,
       availableBalance: 89,
     },
   });
 
-  await prisma.artistBalance.upsert({
-    where: { artistId: artistProfile3.id },
+  await prisma.userBalance.upsert({
+    where: { userId: artist2.id },
     update: {},
     create: {
-      artistId: artistProfile3.id,
+      userId: artist2.id,
       totalEarned: 312,
       totalPaid: 200,
       availableBalance: 112,
     },
   });
 
-  console.log('✅ Балансы артистов созданы');
+  await prisma.userBalance.upsert({
+    where: { userId: artist3.id },
+    update: {},
+    create: {
+      userId: artist3.id,
+      totalEarned: 24,
+      totalPaid: 10,
+      availableBalance: 14,
+    },
+  });
+
+  await prisma.userBalance.upsert({
+    where: { userId: user.id },
+    update: {},
+    create: {
+      userId: user.id,
+      totalEarned: 145,
+      totalPaid: 100,
+      availableBalance: 45,
+    },
+  });
 
   // Альбомы
   const album1 = await prisma.album.create({
@@ -172,7 +192,7 @@ async function main() {
       title: 'Закат на Марсе',
       artistId: artistProfile1.id,
       albumId: album1.id,
-      genre: 'Электроника',
+      trackOrder: 0,
       duration: 234,
       playsCount: 15420,
     },
@@ -180,7 +200,7 @@ async function main() {
       title: 'Неоновые огни',
       artistId: artistProfile2.id,
       albumId: album2.id,
-      genre: 'Синтвейв',
+      trackOrder: 0,
       duration: 198,
       playsCount: 8930,
     },
@@ -188,7 +208,7 @@ async function main() {
       title: 'Полночный драйв',
       artistId: artistProfile2.id,
       albumId: null,
-      genre: 'Синтвейв',
+      trackOrder: 0,
       duration: 267,
       playsCount: 12100,
     },
@@ -196,7 +216,7 @@ async function main() {
       title: 'Эхо в пустоте',
       artistId: artistProfile3.id,
       albumId: null,
-      genre: 'Инди-рок',
+      trackOrder: 0,
       duration: 312,
       playsCount: 22340,
     },
@@ -204,7 +224,7 @@ async function main() {
       title: 'Рассвет',
       artistId: artistProfile1.id,
       albumId: album1.id,
-      genre: 'Электроника',
+      trackOrder: 1,
       duration: 189,
       playsCount: 6750,
     },
@@ -212,7 +232,7 @@ async function main() {
       title: 'Городские ритмы',
       artistId: artistProfile3.id,
       albumId: null,
-      genre: 'Постпанк',
+      trackOrder: 0,
       duration: 245,
       playsCount: 18900,
     },
@@ -220,7 +240,7 @@ async function main() {
       title: 'Цифровые сны',
       artistId: artistProfile1.id,
       albumId: null,
-      genre: 'Эмбиент',
+      trackOrder: 0,
       duration: 420,
       playsCount: 3200,
     },
@@ -228,7 +248,7 @@ async function main() {
       title: 'Аналоговое сердце',
       artistId: artistProfile2.id,
       albumId: album2.id,
-      genre: 'Синтвейв',
+      trackOrder: 1,
       duration: 210,
       playsCount: 11500,
     },
@@ -236,7 +256,7 @@ async function main() {
       title: 'Танцуй пока горит',
       artistId: artistProfile3.id,
       albumId: null,
-      genre: 'Инди-рок',
+      trackOrder: 0,
       duration: 195,
       playsCount: 9800,
     },
@@ -244,7 +264,7 @@ async function main() {
       title: 'Орбита',
       artistId: artistProfile1.id,
       albumId: album1.id,
-      genre: 'Электроника',
+      trackOrder: 2,
       duration: 276,
       playsCount: 7400,
     },

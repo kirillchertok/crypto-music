@@ -127,7 +127,7 @@ export class StatsService {
           const idxB = artistIds.indexOf(b.id);
           return idxA - idxB;
         })
-        .map(artist => ({
+        .map((artist) => ({
           ...artist,
           avatarPath: artist.user?.avatarPath?.replace(/\\/g, '/') ?? null,
         }));
@@ -135,7 +135,7 @@ export class StatsService {
 
     // Если артистов с прослушиваниями меньше 10, дополняем последними зарегистрированными
     if (artists.length < 10) {
-      const existingIds = artists.map(a => a.id);
+      const existingIds = artists.map((a) => a.id);
       const newArtists = await this.prisma.artistProfile.findMany({
         where: {
           id: { notIn: existingIds },
@@ -155,7 +155,7 @@ export class StatsService {
 
       artists = [
         ...artists,
-        ...newArtists.map(artist => ({
+        ...newArtists.map((artist) => ({
           ...artist,
           avatarPath: artist.user?.avatarPath?.replace(/\\/g, '/') ?? null,
         })),

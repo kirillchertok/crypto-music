@@ -12,17 +12,7 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PrismaService } from '../../database/prisma.service';
 import { SolanaVerificationService } from '../../common/services/solana-verification.service';
 import { SystemSettingsService } from '../system-settings/system-settings.service';
-
-export class LinkWalletDto {
-  walletAddress: string;
-  signature: string;
-  message: string;
-}
-
-export class VerifySubscriptionDto {
-  signature: string;
-  walletAddress: string;
-}
+import { LinkWalletDto, VerifySubscriptionDto } from './dto/wallet.dto';
 
 @Controller('wallet')
 @UseGuards(JwtAuthGuard)

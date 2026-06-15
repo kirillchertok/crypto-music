@@ -4,8 +4,8 @@ import { Link, useParams } from 'react-router-dom';
 import TracksSkeleton from '../../components/TracksSkeleton/TracksSkeleton';
 import { ROUTES } from '../../constants/routes';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { play } from '../../store/slices/playerSlice';
 import { fetchAlbum } from '../../store/slices/albumsSlice';
+import { play } from '../../store/slices/playerSlice';
 import styles from './AlbumPage.module.scss';
 
 const formatDuration = (seconds: number): string => {

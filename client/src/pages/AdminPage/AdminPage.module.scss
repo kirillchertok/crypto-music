@@ -328,3 +328,17 @@
   justify-content: flex-end;
   margin-top: $spacing-lg;
 }
+
+.headerActions {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.filterWide {
+  min-width: $breakpoint-mobile;
+}
+
+.sectionSpacing {
+  margin-bottom: $spacing-xl;
+}

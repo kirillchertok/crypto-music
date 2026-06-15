@@ -117,12 +117,14 @@ export class TracksService {
         });
 
         if (genres.length !== dto.genres.length) {
-          const foundNames = genres.map(g => g.name);
-          const notFound = dto.genres.filter(name => !foundNames.includes(name));
+          const foundNames = genres.map((g) => g.name);
+          const notFound = dto.genres.filter(
+            (name) => !foundNames.includes(name),
+          );
           throw new Error(`Жанры не найдены: ${notFound.join(', ')}`);
         }
 
-        const genreIds = genres.map(g => g.id);
+        const genreIds = genres.map((g) => g.id);
         await this.genresService.setTrackGenres(track.id, genreIds);
       }
 

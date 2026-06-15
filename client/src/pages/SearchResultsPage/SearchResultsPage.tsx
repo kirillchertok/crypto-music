@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { searchApi, type SearchResult, type SearchType } from '../../api/search';
@@ -17,6 +19,8 @@ const SearchResultsPage: React.FC = () => {
     const [results, setResults] = useState<SearchResult | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
     const dispatch = useAppDispatch();
 
     const fetchResults = useCallback(async (searchQuery: string, searchType: SearchType) => {
@@ -27,13 +31,17 @@ const SearchResultsPage: React.FC = () => {
 
         setIsLoading(true);
         setError(null);
+        loader.show();
         try {
             const data = await searchApi.search(searchQuery, searchType, 50);
             setResults(data);
-        } catch {
+        } catch (err) {
+            console.error('Ошибка поиска:', err);
+            toast.showToast('error', 'Произошла ошибка при поиске');
             setError('Произошла ошибка при поиске');
         } finally {
             setIsLoading(false);
+            loader.hide();
         }
     }, []);
 

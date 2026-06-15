@@ -1,0 +1,555 @@
+{
+  "address": "9BhgCUJUuSJtgUDzQJCfnHcNcCC5UrZVhFzexvDDZjKJ",
+  "metadata": {
+    "name": "contract",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "add_admin",
+      "discriminator": [
+        177,
+        236,
+        33,
+        205,
+        124,
+        152,
+        55,
+        186
+      ],
+      "accounts": [
+        {
+          "name": "current_admin",
+          "signer": true
+        },
+        {
+          "name": "admin_list",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110,
+                  45,
+                  108,
+                  105,
+                  115,
+                  116
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "batch_payout",
+      "discriminator": [
+        25,
+        238,
+        245,
+        240,
+        77,
+        13,
+        78,
+        68
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "admin_list",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110,
+                  45,
+                  108,
+                  105,
+                  115,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury_token_account",
+          "writable": true
+        },
+        {
+          "name": "treasury_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121,
+                  45,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "recipients",
+          "type": {
+            "vec": "pubkey"
+          }
+        },
+        {
+          "name": "amounts",
+          "type": {
+            "vec": "u64"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "admin_list",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110,
+                  45,
+                  108,
+                  105,
+                  115,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "admins",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "remove_admin",
+      "discriminator": [
+        74,
+        202,
+        71,
+        106,
+        252,
+        31,
+        72,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "current_admin",
+          "signer": true
+        },
+        {
+          "name": "admin_list",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  100,
+                  109,
+                  105,
+                  110,
+                  45,
+                  108,
+                  105,
+                  115,
+                  116
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "admin_to_remove",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "subscribe",
+      "discriminator": [
+        254,
+        28,
+        191,
+        138,
+        156,
+        179,
+        183,
+        53
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_token_account",
+          "writable": true
+        },
+        {
+          "name": "treasury_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "AdminList",
+      "discriminator": [
+        253,
+        56,
+        210,
+        167,
+        203,
+        37,
+        230,
+        165
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminAdded",
+      "discriminator": [
+        23,
+        13,
+        37,
+        90,
+        130,
+        53,
+        75,
+        251
+      ]
+    },
+    {
+      "name": "AdminRemoved",
+      "discriminator": [
+        59,
+        133,
+        36,
+        27,
+        156,
+        79,
+        75,
+        146
+      ]
+    },
+    {
+      "name": "BatchPayoutExecuted",
+      "discriminator": [
+        192,
+        72,
+        247,
+        125,
+        19,
+        80,
+        163,
+        247
+      ]
+    },
+    {
+      "name": "SubscriptionPaid",
+      "discriminator": [
+        204,
+        65,
+        145,
+        54,
+        154,
+        163,
+        113,
+        229
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "TooManyAdmins",
+      "msg": "Слишком много администраторов"
+    },
+    {
+      "code": 6001,
+      "name": "Unauthorized",
+      "msg": "Вы не авторизованы для этой операции"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidSubscriptionAmount",
+      "msg": "Неверная сумма подписки"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidTokenMint",
+      "msg": "Неверный mint токена"
+    },
+    {
+      "code": 6004,
+      "name": "LengthMismatch",
+      "msg": "Длины recipients и amounts должны совпадать"
+    },
+    {
+      "code": 6005,
+      "name": "EmptyBatch",
+      "msg": "Batch не может быть пустым"
+    },
+    {
+      "code": 6006,
+      "name": "BatchTooLarge",
+      "msg": "Batch слишком большой"
+    },
+    {
+      "code": 6007,
+      "name": "RecipientAccountsMismatch",
+      "msg": "Количество recipient token accounts не совпадает с recipients"
+    },
+    {
+      "code": 6008,
+      "name": "RecipientTokenAccountMustBeWritable",
+      "msg": "Recipient token account должен быть writable"
+    },
+    {
+      "code": 6009,
+      "name": "RecipientOwnerMismatch",
+      "msg": "Owner recipient token account не совпадает с адресом получателя"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidPayoutAmount",
+      "msg": "Неверная сумма выплаты"
+    },
+    {
+      "code": 6011,
+      "name": "AmountOverflow",
+      "msg": "Переполнение суммы"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidTreasuryTokenAccountOwner",
+      "msg": "Treasury token account должен принадлежать treasury authority PDA"
+    },
+    {
+      "code": 6013,
+      "name": "AdminAlreadyExists",
+      "msg": "Администратор уже существует"
+    },
+    {
+      "code": 6014,
+      "name": "AdminNotFound",
+      "msg": "Администратор не найден"
+    },
+    {
+      "code": 6015,
+      "name": "CannotRemoveLastAdmin",
+      "msg": "Нельзя удалить последнего администратора"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidExpectedMintAddress",
+      "msg": "Невалидный адрес ожидаемого токена в константе EXPECTED_TOKEN_MINT"
+    }
+  ],
+  "types": [
+    {
+      "name": "AdminAdded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "by",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminList",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "admins",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminRemoved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "by",
+            "type": "pubkey"
+          },
+          {
+            "name": "removed_admin",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BatchPayoutExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipients_count",
+            "type": "u32"
+          },
+          {
+            "name": "total_amount",
+            "type": "u64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SubscriptionPaid",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable react-hooks/exhaustive-deps */
+
 import { useCallback, useEffect, useState } from 'react';
+import { useToast } from '../../components/ui/Toast/ToastContext';
+import { useLoader } from '../../components/ui/Loader/GlobalLoader';
 import { FiCheck, FiChevronDown, FiChevronUp, FiPlus, FiUpload, FiX } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 
@@ -35,8 +37,8 @@ const UploadAlbumPage: React.FC = () => {
     const [albumCoArtistIds, setAlbumCoArtistIds] = useState<string[]>([]);
     const [showAlbumCoArtists, setShowAlbumCoArtists] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [success, setSuccess] = useState<string | null>(null);
+    const toast = useToast();
+    const loader = useLoader();
     const [myArtistId, setMyArtistId] = useState<string | null>(null);
 
     // Получаем artistId текущего пользователя
@@ -115,23 +117,25 @@ const UploadAlbumPage: React.FC = () => {
     const handleSubmit = useCallback(
         async (e: React.FormEvent) => {
             e.preventDefault();
-            setError(null);
+            // clear previous errors
+            // setError(null);
 
             if (!title.trim()) {
-                setError('Введите название альбома');
+                toast.showToast('error', 'Введите название альбома');
                 return;
             }
             if (selectedGenres.length === 0) {
-                setError('Выберите хотя бы один жанр');
+                toast.showToast('error', 'Выберите хотя бы один жанр');
                 return;
             }
             const validTracks = tracks.filter(t => t.file && t.title.trim());
             if (validTracks.length === 0) {
-                setError('Добавьте хотя бы один трек с файлом');
+                toast.showToast('error', 'Добавьте хотя бы один трек с файлом');
                 return;
             }
 
             setIsSubmitting(true);
+            loader.show();
             try {
                 const formData = new FormData();
                 formData.append('title', title);
@@ -144,12 +148,16 @@ const UploadAlbumPage: React.FC = () => {
                 });
 
                 await albumsApi.createAlbum(formData);
-                setSuccess('Альбом успешно создан!');
+                toast.showToast('success', 'Альбом успешно создан!');
                 setTimeout(() => navigate(ROUTES.HOME), 2000);
             } catch (err: any) {
-                setError(err.response?.data?.message || 'Не удалось создать альбом');
+                toast.showToast(
+                    'error',
+                    err.response?.data?.message || 'Не удалось создать альбом'
+                );
             } finally {
                 setIsSubmitting(false);
+                loader.hide();
             }
         },
         [title, selectedGenres, coverFile, tracks, albumCoArtistIds, navigate]
@@ -159,8 +167,7 @@ const UploadAlbumPage: React.FC = () => {
         <div className={styles.container}>
             <h1 className={styles.title}>Загрузить альбом</h1>
 
-            {error && <div className={styles.error}>{error}</div>}
-            {success && <div className={styles.success}>{success}</div>}
+            {/* Notifications handled by ToastProvider */}
 
             <form
                 onSubmit={handleSubmit}

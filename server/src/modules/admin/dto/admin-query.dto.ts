@@ -13,6 +13,10 @@ export class AdminUsersQueryDto {
   role?: string;
 
   @IsOptional()
+  @IsString()
+  query?: string;
+
+  @IsOptional()
   @Transform(({ value }) => Number(value))
   page?: number;
 
@@ -84,4 +88,19 @@ export class DeleteTrackDto {
   @IsString()
   @IsOptional()
   reason?: string;
+}
+
+// Add admin
+export class AddAdminDto {
+  @IsString()
+  userId: string;
+}
+
+// Confirm admin addition
+export class ConfirmAdminDto {
+  @IsString()
+  walletAddress: string;
+
+  @IsString()
+  txSignature: string;
 }

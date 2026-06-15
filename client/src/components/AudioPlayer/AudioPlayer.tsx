@@ -14,7 +14,6 @@ import { MdPlaylistAdd } from 'react-icons/md';
 import { Link } from 'react-router-dom';
 
 import { playlistsApi } from '../../api/playlists';
-import { type Playlist } from '../../types/playlist';
 import { useHeartbeat } from '../../hooks/useHeartbeat';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
@@ -28,6 +27,7 @@ import {
     toggleRepeat,
     toggleShuffle,
 } from '../../store/slices/playerSlice';
+import { type Playlist } from '../../types/playlist';
 import styles from './AudioPlayer.module.scss';
 
 const formatTime = (seconds: number): string => {

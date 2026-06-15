@@ -5,6 +5,7 @@ import { RolesGuard } from '../roles.guard';
 
 describe('RolesGuard', () => {
   let guard: RolesGuard;
+  let reflector: Reflector;
 
   const mockReflector = {
     get: jest.fn(),

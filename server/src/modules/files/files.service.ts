@@ -76,7 +76,7 @@ export class FilesService {
 
     const dbFilePaths = [
       ...tracks.map((t) => t.filePath).filter(Boolean),
-      ...tracks.map((t) => t.coverPath).filter(Boolean) as string[],
+      ...(tracks.map((t) => t.coverPath).filter(Boolean) as string[]),
       ...(albums.map((a) => a.coverPath).filter(Boolean) as string[]),
       ...(users.map((u) => u.avatarPath).filter(Boolean) as string[]),
     ] as string[];

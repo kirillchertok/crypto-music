@@ -74,13 +74,16 @@ export class UsersService {
     });
   }
 
-  async updateProfile(id: string, data: {
-    username?: string;
-    firstName?: string;
-    lastName?: string;
-    location?: string;
-    phone?: string;
-  }): Promise<User> {
+  async updateProfile(
+    id: string,
+    data: {
+      username?: string;
+      firstName?: string;
+      lastName?: string;
+      location?: string;
+      phone?: string;
+    },
+  ): Promise<User> {
     return this.prisma.user.update({
       where: { id },
       data: {
@@ -129,10 +132,10 @@ export class UsersService {
         },
       });
 
-      // Создаём баланс
-      await tx.artistBalance.create({
+      // Создаём баланс пользователя
+      await tx.userBalance.create({
         data: {
-          artistId: artistProfile.id,
+          userId: artistProfile.userId,
           totalEarned: 0,
           totalPaid: 0,
           availableBalance: 0,
@@ -150,16 +153,21 @@ export class UsersService {
       });
 
       if (genres.length !== data.genres.length) {
-        const foundNames = genres.map(g => g.name);
-        const notFound = data.genres.filter(name => !foundNames.includes(name));
+        const foundNames = genres.map((g) => g.name);
+        const notFound = data.genres.filter(
+          (name) => !foundNames.includes(name),
+        );
         throw new Error(`Жанры не найдены: ${notFound.join(', ')}`);
       }
 
-      const genreIds = genres.map(g => g.id);
-      
+      const genreIds = genres.map((g) => g.id);
+
       // Привязываем жанры к артисту внутри транзакции
       await tx.artistGenre.createMany({
-        data: genreIds.map(genreId => ({ artistId: artistProfile.id, genreId })),
+        data: genreIds.map((genreId) => ({
+          artistId: artistProfile.id,
+          genreId,
+        })),
       });
 
       return { user: updatedUser, artistProfile };
